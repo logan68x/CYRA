@@ -6,7 +6,7 @@
 
 A diferencia de un chat pasajero que olvida todo al cerrar la ventana, CYRA está diseñada para **conocerte con el tiempo, entender tus objetivos y aconsejarte con criterio**, manteniendo tu información privada protegida en tu propio equipo:
 
-- **Te escucha y habla con naturalidad:** conversación fluida por texto o voz (con IA local **Ollama** sin depender de la nube, o tus propias claves *BYOK* de Gemini, OpenAI, Anthropic, Groq u OpenRouter).
+- **Te escucha y habla con naturalidad:** conversación fluida por texto o voz (con IA local **Ollama** sin depender de la nube, o tus propias claves *BYOK*).
 - **Aprende contigo (`Educativo` + FSRS):** modo socrático paciente que organiza repasos inteligentes de lo que estás estudiando mediante repetición espaciada (**FSRS**).
 - **Te acompaña en el día a día (`Charlas`):** conversación cercana, natural y empática para intercambiar ideas o pasar el tiempo.
 - **Te asiste en tu trabajo (`Laboral`):** respuestas técnicas y ejecutivas directas, recordando tus proyectos y exigiendo **confirmación humana explícita** antes de ejecutar acciones externas.
@@ -20,7 +20,7 @@ A diferencia de un chat pasajero que olvida todo al cerrar la ventana, CYRA est�
 Este repositorio público contiene **exclusivamente la base ejecutable pura de CYRA Free**, lista para clonar, probar y usar gratis sin muros artificiales en sus funciones base.
 
 ### Qué incluye CYRA Free
-- Chat inteligente y conversación por voz local o *BYOK* (*Bring Your Own Key*).
+- Chat inteligente y conversación por voz base.
 - Cambio automático o manual de entorno: `/modo educativo` (con repaso **FSRS**), `/modo charlas` y `/modo laboral`.
 - Memoria profunda local con aislamiento `local_only`.
 - Gestión diaria: abrir aplicaciones, **tareas**, **recordatorios y alarmas**, **clima**, **noticias**, centro multimedia (**YouTube**), utilidades base de **Google** / **Telegram**, visión de pantalla base y conectores **MCP / A2A** base.
@@ -39,7 +39,7 @@ Este repositorio público contiene **exclusivamente la base ejecutable pura de C
    .venv\Scripts\activate
    pip install -r requirements-free.txt
    ```
-3. Configura **Ollama** (local) o tu clave API en **Configuración → Modelos & APIs** (opcionalmente copiando `.env.example` → `.env`).
+3. Configura tu clave API en **Configuración → Modelos & APIs** (opcionalmente copiando `.env.example` → `.env`).
 4. Inicia **CYRA Free**:
    ```bash
    python main_free.py
@@ -51,21 +51,28 @@ Este repositorio público contiene **exclusivamente la base ejecutable pura de C
 
 ## Alcance de CYRA Pro y Enterprise (Acceso desde la Web tras instalar CYRA Free)
 
-Una vez que instalas y pruebas **CYRA Free**, podés ampliar todas sus capacidades pasando a **CYRA Pro** o **CYRA Enterprise** directamente desde la web oficial **[cyra.com.ar](https://cyra.com.ar)** (distribución mediante **repositorio privado** e **instalador Windows comercial**):
+Una vez que instalas y pruebas **CYRA Free**, podés dar el salto a **CYRA Pro** o **CYRA Enterprise** desde la web oficial **[cyra.com.ar](https://cyra.com.ar)** (distribuido mediante **repositorio privado** e **instalador Windows comercial**).
+
+### Lo que desbloquea CYRA Pro / Enterprise
+- **Configuración integrada Multi-Modelo y Routing por tarea (`Modelos & APIs`):**
+  - En lugar de usar un solo modelo fijo, **CYRA Pro** incluye panel integrado para configurar, combinar y enrutar automáticamente múltiples modelos según cada tipo de tarea (`code`, `reasoning`, `creative`, `fast`, `analysis`, `document`, `translation`):
+  - **Ollama local** (perfiles cognitivo, programador y razonador sin depender de la nube).
+  - **9ROUUTER / OmniRoute local** y **OpenRouter cloud** (Claude Sonnet 4.5 / Haiku 3.5, GPT-4o, DeepSeek R1, Llama 4 Maverick, Gemini Pro).
+  - **Google Gemini directo**, **Groq**, **OpenAI**, **Anthropic**, **DeepSeek** y proveedores personalizados, con claves cifradas en `ConfigRegistry` y respaldo automático ante falta de cuota.
+- **Orquestación Multi-Agente (`23` roles especializados) + Ecosistema de Herramientas:**
+  - **Hermes** (enlace estratégico, inteligencia de amenazas y delegación coordinada).
+  - **Comfy Desktop (`ComfyUI`)** local (`Z-Image Turbo`) para creación de piezas visuales sin costo por imagen en la nube, junto a **Instagram**, **Spotify** y **FFmpeg / Filmora**.
+  - **Telegram** integrado y **WhatsApp Business** completo (lectura por lista blanca, resúmenes asistidos, transcripción Whisper y audios Kore en Enterprise).
+  - **Segundo Cerebro (Obsidian)**, **Documentos avanzados**, **Navegador web autorizado**, **Agente Programador + GitHub**, **Edificio Cognitivo + A2A**, **Compañero Móvil**, **Ventas / Stock / Facturación ARCA** y **Ciberseguridad defensiva**.
 
 | Área | CYRA Free (Este repo público) | CYRA Pro (Web · Repo privado) | CYRA Enterprise (Empresas) |
 |---|---|---|---|
-| **Núcleo interactivo** (Chat, Voz, Ollama/BYOK, Memoria Profunda) | Incluido | Incluido | Incluido |
-| **Modos adaptativos** (Educativo FSRS, Charlas, Laboral) | Incluido | Incluido | Incluido |
-| **Productividad diaria** (Tareas, Recordatorios, Clima, Noticias, YouTube, Google/Telegram base) | Incluido | Incluido | Incluido |
-| **Documentos avanzados y Segundo Cerebro (Obsidian)** | — | **Incluido** | **Incluido** |
-| **Navegación web autorizada y Spotify** | — | **Incluido** | **Incluido** |
-| **Agente Programador (`code`) y control de GitHub (ramas/PRs)** | — | **Incluido** | **Incluido** |
-| **Generación visual local (`ComfyUI`) + Instagram (borradores)** | — | **Incluido** | **Incluido** |
-| **Edificio Cognitivo (agentes internos) y Compañero Móvil** | — | **Incluido** | **Incluido** |
-| **WhatsApp Business y automatización comercial de atención** | — | — | **Incluido** |
-| **Ventas, Pedidos, Stock, Facturación ARCA y Ciberseguridad defensiva** | — | — | **Incluido** |
-| **Publicación oficial Instagram, agentes tercerizados y políticas corporativas** | — | — | **Incluido** |
+| **Base interactiva** (Chat, Voz base, Memoria Profunda, Modos FSRS/Charlas/Laboral) | Incluido | Incluido | Incluido |
+| **Productividad base** (Tareas, Recordatorios, Clima, Noticias, YouTube, Google/Telegram base) | Incluido | Incluido | Incluido |
+| **Panel Multi-Modelo integrado (`Modelos & APIs`):** Ollama + 9ROUUTER + OpenRouter + Groq + BYOK | — | **Incluido** | **Incluido** |
+| **Multi-Agente + Herramientas:** **Hermes**, **Comfy Desktop**, Obsidian, Documentos, Dev/GitHub | — | **Incluido** | **Incluido** |
+| **Navegación web autorizada, Spotify, Instagram (borradores) y Compañero Móvil** | — | **Incluido** | **Incluido** |
+| **WhatsApp Business, Ventas / ARCA, Ciberseguridad defensiva y Políticas Enterprise** | — | — | **Incluido** |
 
 Cuando dentro de **CYRA Free** solicitas una función de **Pro** o **Enterprise**, la propia aplicación te indica el plan necesario y el acceso desde **[cyra.com.ar](https://cyra.com.ar)**.
 
@@ -83,4 +90,4 @@ Si **CYRA Free** te ahorra tiempo o te ayuda a estudiar o trabajar mejor, puedes
 ## Licencia
 
 Esta base pública **CYRA Free** se distribuye bajo licencia **Apache 2.0** (ver [LICENSE](./LICENSE)).  
-Los módulos avanzados, compilaciones firmadas y código de **CYRA Pro / Enterprise** se distribuyen aparte desde su repositorio privado bajo licencia comercial.
+Los módulos avanzados, configuraciones multi-agente/multi-modelo Pro, compilaciones firmadas y código de **CYRA Pro / Enterprise** se distribuyen aparte desde su repositorio privado bajo licencia comercial.

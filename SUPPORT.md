@@ -3,8 +3,8 @@
 ## 1. Cómo pasar de CYRA Free a CYRA Pro / Enterprise desde la web
 
 1. Descarga e instala primero **CYRA Free** desde este repositorio público (`python main_free.py` o `Iniciar-CYRA-Free.cmd`).
-2. Si necesitas desbloquear el alcance **Pro** (Segundo Cerebro Obsidian, Documentos, Navegación web autorizada, Agente Programador/GitHub, ComfyUI, Spotify, Edificio Cognitivo, Compañero Móvil) o **Enterprise** (WhatsApp Business, Ventas/Facturación ARCA, Ciberseguridad defensiva), ingresa a la web oficial **[cyra.com.ar](https://cyra.com.ar)**.
-3. Allí puedes gestionar tu licencia o solicitar acceso a la edición comercial entregada desde el **repositorio privado** y su instalador firmado para Windows.
+2. Si deseas desbloquear el ecosistema completo **Pro / Enterprise** —panel integrado **Modelos & APIs** multi-modelo (**Ollama**, **9ROUUTER / OmniRoute**, **OpenRouter**, **Groq**, **Gemini**, **OpenAI**, **Claude**, **DeepSeek**), orquestación de **23 agentes especializados**, **Hermes**, **Comfy Desktop (`ComfyUI`)**, **Telegram** + **WhatsApp Business**, **Segundo Cerebro (Obsidian)**, **Documentos**, **Navegador web autorizado**, **Agente Programador + GitHub**, **Spotify**, **Edificio Cognitivo**, **Compañero Móvil** y **Ventas / ARCA**— ingresa a **[cyra.com.ar](https://cyra.com.ar)**.
+3. Allí puedes activar tu licencia o solicitar acceso a la edición comercial entregada desde el **repositorio privado** y su instalador firmado para Windows.
 
 ---
 
@@ -20,7 +20,7 @@
 
 Ofrecemos acompañamiento directo para profesionales, instituciones educativas y empresas:
 
-- Despliegue de **CYRA Pro / Enterprise** e integración con **Ollama** offline para máxima privacidad.
+- Despliegue de **CYRA Pro / Enterprise**, enrutadores **Ollama** / **9ROUUTER** offline y flujos multi-agente con **Hermes** y **Comfy Desktop**.
 - Conexión segura a herramientas corporativas mediante **MCP / A2A** con confirmación humana obligatoria.
 - Desarrollo de módulos y automatizaciones comerciales personalizadas.
 
