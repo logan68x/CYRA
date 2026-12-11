@@ -1913,13 +1913,15 @@ class _Api:
                     ordered = ["gemini"]
 
                 def _generate_gemini(voice):
-                    from core.tts_service import _gemini_tts
+                    from core.tts_service import gemini_tts_kore_with_fallback
                     tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
                     tmp_path = tmp.name
                     tmp.close()
                     try:
-                        _gemini_tts(str(text), voice, Path(tmp_path), cfg,
-                                    "Leé exactamente el texto en español latinoamericano claro y natural. No agregues palabras.")
+                        gemini_tts_kore_with_fallback(
+                            str(text), voice, Path(tmp_path), cfg,
+                            "Leé exactamente el texto en español latinoamericano claro y natural. No agregues palabras.",
+                        )
                     except Exception:
                         Path(tmp_path).unlink(missing_ok=True)
                         raise

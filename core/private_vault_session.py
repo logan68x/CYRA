@@ -305,7 +305,7 @@ class PrivateVaultSession:
   if not cfg.get('allow_cloud_tts'):
    self.owner.ui.write_log('SYS: La respuesta quedó en texto: falta autorizar el envío del texto a Google para la voz Kore.');return False
   from core.config_registry import get_registry
-  from core.tts_service import _gemini_tts
+  from core.tts_service import gemini_tts_kore_with_fallback
   import sounddevice as sd
   key=get_registry().get_secret('gemini_api_key')
   if not key:raise RuntimeError('Falta la clave de Gemini para generar Kore; el contenido se mantiene local.')
@@ -325,7 +325,7 @@ class PrivateVaultSession:
       # The worker owns its temporary file even if the user cancels the wait.
       with tempfile.TemporaryDirectory(prefix='cyra-vault-kore-') as td:
        filename=Path(td)/'respuesta.wav'
-       _gemini_tts(text,'Kore',filename,{'gemini_api_key':key, 'gemini_tts_model':cfg.get('gemini_tts_model')},'Leé únicamente el texto siguiente en español latinoamericano, con voz Kore clara, cálida y natural. No agregues palabras ni cambies cifras, nombres, unidades ni fechas.')
+       gemini_tts_kore_with_fallback(text,'Kore',filename,{'gemini_api_key':key, 'gemini_tts_model':cfg.get('gemini_tts_model')},'Leé únicamente el texto siguiente en español latinoamericano, con voz Kore clara, cálida y natural. No agregues palabras ni cambies cifras, nombres, unidades ni fechas.')
        with wave.open(str(filename)) as audio:
         results.put((True,(audio.getframerate(),audio.getnchannels(),audio.getsampwidth(),audio.readframes(audio.getnframes()))))
      except Exception as error:results.put((False,error))

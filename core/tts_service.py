@@ -302,6 +302,37 @@ def _gemini_tts(text: str, voice: str, destination: Path, cfg: dict[str, Any], s
     raise RuntimeError(f"Gemini TTS ({selected_voice}, {lang_code}) falló: {last_exc}")
 
 
+def gemini_tts_kore_with_fallback(
+    text: str,
+    voice: str,
+    destination: Path,
+    cfg: dict[str, Any],
+    style: str,
+    lang: str | None = None,
+) -> str:
+    """Ejecuta Gemini TTS manteniendo la voz Kore y rotando solo entre modelos TTS ante 429."""
+    primary_model = str(cfg.get("gemini_tts_model") or GEMINI_TTS_MODELS[0]).strip()
+    candidates = [primary_model] + [m for m in GEMINI_TTS_MODELS if m != primary_model]
+    last_exc: Exception | None = None
+    for idx, model_name in enumerate(candidates):
+        attempt_cfg = cfg if idx == 0 else {**cfg, "gemini_tts_model": model_name}
+        try:
+            if lang is None:
+                _gemini_tts(text, voice, destination, attempt_cfg, style)
+            else:
+                _gemini_tts(text, voice, destination, attempt_cfg, style, lang=lang)
+            return model_name
+        except KoreTtsError as exc:
+            last_exc = exc
+            code = (exc.info or {}).get("code") if isinstance(exc.info, dict) else None
+            if code == 429 and idx + 1 < len(candidates):
+                continue
+            raise
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("No se pudo sintetizar la voz Kore en ningún modelo Gemini TTS.")
+
+
 async def _edge_tts(text: str, voice: str, destination: Path, lang: str = "es") -> None:
     import edge_tts
 
@@ -417,7 +448,10 @@ def synthesize_cyra_voice(
             if provider == "gemini":
                 voice = selected_voice if selected_provider == provider else policy["default_voice"][provider]
                 destination = target_dir / "CYRA-narracion.wav"
-                _gemini_tts(transcript, voice, destination, cfg, style, lang=lang)
+                if voice.casefold() == "kore":
+                    gemini_tts_kore_with_fallback(transcript, voice, destination, cfg, style, lang=lang)
+                else:
+                    _gemini_tts(transcript, voice, destination, cfg, style, lang=lang)
             elif provider == "openai":
                 voice = selected_voice if selected_provider == provider else policy["default_voice"].get("openai", "nova")
                 destination = target_dir / "CYRA-narracion-openai.mp3"
