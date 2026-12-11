@@ -1,0 +1,16 @@
+id: cyra-rss
+name: "Lector de feeds RSS"
+description: "Agregador de feeds RSS configurable por el usuario."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: fetch_feeds
+    handler: handler.fetch_feeds
+    declare: false
+  - name: fetch_feeds_v2
+    handler: handler.fetch_feeds_v2
+    declare: false
+  - name: list_feeds_v2
+    handler: handler.list_feeds_v2
+    declare: false

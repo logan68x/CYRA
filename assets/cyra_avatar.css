@@ -1,0 +1,217 @@
+.cyra-avatar-animation{display:none;position:absolute;inset:-5%;z-index:4;align-items:center;justify-content:center;pointer-events:none;isolation:isolate}
+.anim-cyra-avatar #esferaCanvas,.anim-cyra-avatar #threeNeuralContainer,.anim-cyra-avatar .jhrz-anillos,.anim-cyra-avatar .jhrz-estado{display:none!important}.anim-cyra-avatar .cyra-avatar-animation{display:flex}
+.cyra-avatar-stage{position:relative;width:92%;height:92%;display:grid;place-items:center;transform-origin:50% 72%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.65))}.cyra-avatar-halo{position:absolute;inset:5%;border:1px solid color-mix(in srgb,var(--jhrz-color) 34%,transparent);border-radius:50%;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--jhrz-color) 12%,transparent),transparent 58%);box-shadow:0 0 35px color-mix(in srgb,var(--jhrz-color) 15%,transparent),inset 0 0 45px rgba(0,0,0,.7);animation:cyraAvatarHalo 4s ease-in-out infinite}.cyra-avatar-halo::before,.cyra-avatar-halo::after{content:'';position:absolute;inset:-3%;border:1px dashed color-mix(in srgb,var(--jhrz-color) 30%,transparent);border-radius:50%;animation:cyraAvatarOrbit 18s linear infinite}.cyra-avatar-halo::after{inset:6%;border-style:solid;border-color:color-mix(in srgb,#ff8a22 22%,transparent);animation-direction:reverse;animation-duration:11s}
+.cyra-avatar-portrait{position:relative;width:100%;height:100%;overflow:hidden;border-radius:42% 42% 24% 24%/35% 35% 16% 16%;transform-origin:50% 72%}.cyra-avatar-base,.cyra-avatar-jaw{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none}.cyra-avatar-base{filter:saturate(.92) contrast(1.04) brightness(.94)}.cyra-avatar-jaw{clip-path:polygon(37% 53%,63% 53%,63% 68%,37% 68%);opacity:0;transform-origin:50% 58%}
+.cyra-avatar-vector{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cyra-avatar-eye{fill:#ff9a18;filter:drop-shadow(0 0 4px #ff7300) drop-shadow(0 0 9px #ff9a18);transform-box:fill-box;transform-origin:center}.cyra-avatar-eye-scan{fill:none;stroke:#ffd077;stroke-width:1;opacity:.7;stroke-dasharray:3 4}.cyra-avatar-mouth-cavity{fill:#050607;stroke:#ff7a18;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}.cyra-avatar-mouth-line{fill:none;stroke:#ff9a35;stroke-width:1.25;stroke-linecap:round;opacity:.28;filter:drop-shadow(0 0 3px #ff7418)}.cyra-avatar-circuit{fill:none;stroke:var(--jhrz-color);stroke-width:1;stroke-dasharray:4 7;opacity:.34;filter:drop-shadow(0 0 3px var(--jhrz-color));animation:cyraCircuitFlow 6s linear infinite}.cyra-avatar-node{fill:var(--jhrz-color);filter:drop-shadow(0 0 5px var(--jhrz-color));opacity:.72}
+.cyra-avatar-thought{position:absolute;right:7%;top:17%;width:72px;height:72px;opacity:0;transition:opacity .3s ease}.cyra-avatar-thought i{position:absolute;width:6px;height:6px;border:1px solid var(--jhrz-color);border-radius:50%;box-shadow:0 0 7px var(--jhrz-color)}.cyra-avatar-thought i:nth-child(1){left:10px;bottom:5px}.cyra-avatar-thought i:nth-child(2){left:25px;bottom:17px;width:9px;height:9px}.cyra-avatar-thought i:nth-child(3){left:40px;top:12px;width:17px;height:17px;animation:cyraThought 2.4s ease-in-out infinite}.cyra-avatar-speech{position:absolute;left:50%;bottom:6%;display:flex;align-items:center;gap:4px;height:24px;transform:translateX(-50%);opacity:0}.cyra-avatar-speech i{width:2px;height:5px;border-radius:2px;background:#ff8a22;box-shadow:0 0 6px #ff7418}.cyra-avatar-status{position:absolute;left:50%;bottom:-3%;min-width:145px;transform:translateX(-50%);padding:6px 13px;border:1px solid color-mix(in srgb,var(--jhrz-color) 34%,transparent);border-radius:7px;background:rgba(0,5,8,.76);color:var(--jhrz-color);font-size:9px;font-weight:800;letter-spacing:.18em;text-align:center;white-space:nowrap;box-shadow:0 0 16px color-mix(in srgb,var(--jhrz-color) 10%,transparent)}
+.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-stage{animation:cyraSpeakingPresence 1.1s ease-in-out infinite}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-jaw{opacity:1;animation:cyraJawTalk .19s steps(2,end) infinite alternate}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-mouth-cavity{opacity:.88;animation:cyraMouthTalk .17s ease-in-out infinite alternate}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-mouth-line{opacity:.8;animation:cyraLipTalk .23s ease-in-out infinite alternate}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-eye{animation:cyraEyeSpeak 1.7s ease-in-out infinite}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech{opacity:1}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i{animation:cyraSpeechBar .48s ease-in-out infinite alternate}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i:nth-child(2),.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i:nth-child(6){animation-delay:.08s}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i:nth-child(3),.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i:nth-child(5){animation-delay:.15s}.anim-cyra-avatar[data-cyra-state="SPEAKING"] .cyra-avatar-speech i:nth-child(4){animation-delay:.22s}
+.anim-cyra-avatar[data-cyra-state="LISTENING"] .cyra-avatar-stage{animation:cyraThoughtful 4.8s ease-in-out infinite}.anim-cyra-avatar[data-cyra-state="LISTENING"] .cyra-avatar-eye{animation:cyraEyeListen 3.2s ease-in-out infinite}.anim-cyra-avatar[data-cyra-state="LISTENING"] .cyra-avatar-eye-scan{animation:cyraEyeScan 2.5s linear infinite}.anim-cyra-avatar[data-cyra-state="LISTENING"] .cyra-avatar-thought,.anim-cyra-avatar[data-cyra-state="THINKING"] .cyra-avatar-thought{opacity:1}.anim-cyra-avatar[data-cyra-state="THINKING"] .cyra-avatar-stage{animation:cyraThinking 3.5s ease-in-out infinite}.anim-cyra-avatar[data-cyra-state="THINKING"] .cyra-avatar-circuit{opacity:.72;animation-duration:2.5s}.anim-cyra-avatar[data-cyra-state="THINKING"] .cyra-avatar-eye{animation:cyraEyeThink 2.8s ease-in-out infinite}
+@keyframes cyraAvatarHalo{50%{transform:scale(1.025);box-shadow:0 0 55px color-mix(in srgb,var(--jhrz-color) 23%,transparent),inset 0 0 55px rgba(0,0,0,.76)}}@keyframes cyraAvatarOrbit{to{transform:rotate(360deg)}}@keyframes cyraCircuitFlow{to{stroke-dashoffset:-44}}@keyframes cyraSpeakingPresence{50%{transform:scale(1.008)}}@keyframes cyraJawTalk{to{transform:translateY(2.8px) scaleY(1.015)}}@keyframes cyraMouthTalk{from{transform:scaleY(.28)}to{transform:scaleY(1.28)}}@keyframes cyraLipTalk{to{transform:translateY(2px)}}@keyframes cyraEyeSpeak{50%{opacity:.72;filter:drop-shadow(0 0 7px #ff7300) drop-shadow(0 0 14px #ff9a18)}}@keyframes cyraSpeechBar{to{height:21px}}@keyframes cyraThoughtful{0%,100%{transform:rotate(0)}45%{transform:rotate(-1.7deg) translateY(-2px)}70%{transform:rotate(1deg)}}@keyframes cyraThinking{50%{transform:rotate(-2.2deg) translateY(-3px) scale(1.006)}}@keyframes cyraEyeListen{0%,100%{transform:translateX(0)}45%{transform:translateX(2.2px)}70%{transform:translateX(-1px)}}@keyframes cyraEyeThink{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-2px)}}@keyframes cyraEyeScan{to{stroke-dashoffset:-28}}@keyframes cyraThought{50%{transform:scale(1.25);opacity:.45}}
+@media(max-width:800px){.cyra-avatar-animation{inset:0}.cyra-avatar-status{bottom:-1%}}@media(prefers-reduced-motion:reduce){.cyra-avatar-animation *{animation-duration:2s!important;animation-iteration-count:1!important}}
+
+/* CYRA Núcleo Neural — retrato transparente con cerebro cromático reactivo. */
+.cyra-neural-animation{
+  display:none;
+  position:absolute;
+  inset:-3%;
+  z-index:7;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  isolation:isolate;
+}
+.anim-cyra-neural #esferaCanvas,
+.anim-cyra-neural #threeNeuralContainer,
+.anim-cyra-neural .jhrz-anillos,
+.anim-cyra-neural .jhrz-estado,
+.anim-cyra-neural .cyra-avatar-animation{
+  display:none!important;
+}
+.anim-cyra-neural .cyra-neural-animation{display:flex}
+.cyra-neural-stage{
+  position:relative;
+  width:min(94%,680px);
+  height:96%;
+  display:grid;
+  place-items:center;
+  transform-origin:50% 72%;
+  filter:drop-shadow(0 24px 32px rgba(0,0,0,.7));
+}
+.cyra-neural-base{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  z-index:3;
+  user-select:none;
+  filter:saturate(.94) contrast(1.04) brightness(.9) drop-shadow(0 0 13px rgba(43,210,255,.2));
+}
+.cyra-neural-halo{
+  position:absolute;
+  z-index:0;
+  inset:6% 8% 2%;
+  border-radius:48%;
+  background:
+    radial-gradient(circle at 50% 26%,rgba(191,73,255,.16),transparent 28%),
+    radial-gradient(circle at 50% 52%,rgba(16,198,255,.13),transparent 59%);
+  box-shadow:0 0 55px rgba(22,203,255,.13),inset 0 0 65px rgba(10,140,255,.08);
+  animation:cyraNeuralBreathe 4.8s ease-in-out infinite;
+}
+.cyra-neural-orbit{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:49%;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(62,214,255,.2);
+  box-shadow:0 0 14px rgba(59,201,255,.12);
+}
+.cyra-neural-orbit::before,.cyra-neural-orbit::after{
+  content:'';
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#5be7ff;
+  box-shadow:0 0 9px #2ad7ff,0 0 18px #9254ff;
+}
+.cyra-neural-orbit::before{left:12%;top:12%}
+.cyra-neural-orbit::after{right:7%;bottom:22%}
+.cyra-neural-orbit--outer{width:88%;height:74%;border-style:dashed;animation:cyraNeuralOrbit 22s linear infinite}
+.cyra-neural-orbit--inner{width:72%;height:61%;border-color:rgba(188,81,255,.17);animation:cyraNeuralOrbitReverse 15s linear infinite}
+.cyra-neural-brain{
+  position:absolute;
+  z-index:4;
+  left:25%;
+  top:7%;
+  width:50%;
+  height:31%;
+  border-radius:46% 46% 40% 40%;
+  opacity:.38;
+  overflow:hidden;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at 23% 55%,rgba(30,224,255,.54),transparent 19%),
+    radial-gradient(circle at 72% 42%,rgba(238,72,255,.48),transparent 21%),
+    radial-gradient(circle at 48% 24%,rgba(255,181,70,.42),transparent 16%),
+    radial-gradient(circle at 50% 62%,rgba(118,79,255,.4),transparent 37%);
+  filter:blur(.2px) saturate(1.2);
+  transition:opacity .32s ease,filter .32s ease;
+}
+.cyra-neural-brain::before{
+  content:'';
+  position:absolute;
+  inset:5%;
+  border-radius:50%;
+  background:conic-gradient(from 20deg,transparent,#27e5ff33,transparent,#d54aff44,transparent,#ffb33b33,transparent);
+  animation:cyraNeuralBrainSweep 6s linear infinite;
+}
+.cyra-neural-brain span{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#7defff;
+  box-shadow:0 0 8px currentColor,0 0 18px currentColor;
+  color:#4ee8ff;
+  opacity:.2;
+}
+.cyra-neural-brain span:nth-child(1){left:12%;top:54%;color:#3fe8ff}
+.cyra-neural-brain span:nth-child(2){left:22%;top:28%;color:#ad62ff}
+.cyra-neural-brain span:nth-child(3){left:32%;top:66%;color:#ff4fd8}
+.cyra-neural-brain span:nth-child(4){left:40%;top:19%;color:#ffc36a}
+.cyra-neural-brain span:nth-child(5){left:47%;top:49%;color:#62dfff}
+.cyra-neural-brain span:nth-child(6){left:56%;top:25%;color:#f85aff}
+.cyra-neural-brain span:nth-child(7){left:65%;top:63%;color:#8a6dff}
+.cyra-neural-brain span:nth-child(8){left:73%;top:35%;color:#ffd071}
+.cyra-neural-brain span:nth-child(9){left:82%;top:56%;color:#52eaff}
+.cyra-neural-brain span:nth-child(10){left:28%;top:43%;color:#fff}
+.cyra-neural-brain span:nth-child(11){left:58%;top:72%;color:#fff}
+.cyra-neural-brain span:nth-child(12){left:76%;top:18%;color:#d969ff}
+.cyra-neural-scan{
+  position:absolute;
+  z-index:5;
+  left:24%;
+  top:15%;
+  width:52%;
+  height:2px;
+  opacity:0;
+  background:linear-gradient(90deg,transparent,#7feeff 20%,#fff 50%,#7feeff 80%,transparent);
+  box-shadow:0 0 10px #2bdfff,0 0 22px rgba(43,223,255,.65);
+}
+.cyra-neural-response{position:absolute;z-index:2;left:50%;top:51%;width:48%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0}
+.cyra-neural-response i{position:absolute;inset:35%;border:1px solid rgba(70,222,255,.68);border-radius:50%;box-shadow:0 0 13px rgba(44,213,255,.28)}
+.cyra-neural-status{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:0;
+  min-width:205px;
+  transform:translateX(-50%);
+  padding:7px 15px;
+  border:1px solid rgba(58,220,255,.34);
+  border-radius:8px;
+  background:rgba(0,7,13,.82);
+  color:#72e9ff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.17em;
+  text-align:center;
+  white-space:nowrap;
+  box-shadow:0 0 18px rgba(39,215,255,.12),inset 0 0 14px rgba(58,102,255,.06);
+}
+.anim-cyra-neural[data-cyra-state="MUTED"] .cyra-neural-base{filter:saturate(.68) contrast(1.02) brightness(.72)}
+.anim-cyra-neural[data-cyra-state="MUTED"] .cyra-neural-brain{opacity:.12;filter:saturate(.6)}
+.anim-cyra-neural[data-cyra-state="LISTENING"] .cyra-neural-stage{animation:cyraNeuralListen 3.8s ease-in-out infinite}
+.anim-cyra-neural[data-cyra-state="LISTENING"] .cyra-neural-brain{opacity:.58;filter:saturate(1.35) brightness(1.08)}
+.anim-cyra-neural[data-cyra-state="LISTENING"] .cyra-neural-scan{opacity:.76;animation:cyraNeuralScan 2.1s ease-in-out infinite}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-stage{animation:cyraNeuralThink 2.9s ease-in-out infinite}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-brain{opacity:1;filter:saturate(1.8) brightness(1.35) drop-shadow(0 0 11px rgba(170,74,255,.55));animation:cyraNeuralBrainPulse 1.15s ease-in-out infinite alternate}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-brain span{animation:cyraNeuralSpark .92s ease-in-out infinite alternate}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-brain span:nth-child(3n+1){animation-delay:.18s}.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-brain span:nth-child(3n+2){animation-delay:.42s}.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-brain span:nth-child(3n){animation-delay:.66s}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-orbit--outer{border-color:rgba(220,80,255,.42);animation-duration:7s}
+.anim-cyra-neural[data-cyra-state="THINKING"] .cyra-neural-orbit--inner{border-color:rgba(255,183,65,.35);animation-duration:5s}
+.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-stage{animation:cyraNeuralSpeak 1.15s ease-in-out infinite}
+.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-brain{opacity:.78;filter:saturate(1.45) brightness(1.2)}
+.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-response{opacity:1}
+.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-response i{animation:cyraNeuralResponse 1.55s ease-out infinite}
+.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-response i:nth-child(2){animation-delay:.42s}.anim-cyra-neural[data-cyra-state="SPEAKING"] .cyra-neural-response i:nth-child(3){animation-delay:.84s}
+@keyframes cyraNeuralBreathe{50%{transform:scale(1.035);opacity:.82;box-shadow:0 0 75px rgba(22,203,255,.19),inset 0 0 80px rgba(123,72,255,.11)}}
+@keyframes cyraNeuralOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes cyraNeuralOrbitReverse{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes cyraNeuralBrainSweep{to{transform:rotate(360deg)}}
+@keyframes cyraNeuralListen{50%{transform:translateY(-2px) scale(1.004)}}
+@keyframes cyraNeuralThink{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) scale(1.008)}}
+@keyframes cyraNeuralSpeak{50%{transform:scale(1.012)}}
+@keyframes cyraNeuralScan{0%{transform:translateY(-12px);opacity:0}20%{opacity:.8}80%{opacity:.8}100%{transform:translateY(260px);opacity:0}}
+@keyframes cyraNeuralBrainPulse{to{transform:scale(1.035);filter:saturate(2.1) brightness(1.55) drop-shadow(0 0 15px rgba(195,72,255,.75))}}
+@keyframes cyraNeuralSpark{0%{opacity:.16;transform:scale(.65)}100%{opacity:1;transform:scale(1.75)}}
+@keyframes cyraNeuralResponse{0%{inset:36%;opacity:.85}100%{inset:-5%;opacity:0}}
+@media(max-width:800px){.cyra-neural-animation{inset:0}.cyra-neural-stage{width:96%;height:93%}.cyra-neural-status{bottom:-1%;min-width:180px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.cyra-neural-animation *{animation-duration:2s!important;animation-iteration-count:1!important}}
+.cyra-avatar-ascii{display:none;position:absolute;inset:4%;z-index:6;width:92%;height:92%;pointer-events:none}.anim-cyra-ascii #esferaCanvas,.anim-cyra-ascii #threeNeuralContainer,.anim-cyra-ascii .jhrz-anillos,.anim-cyra-ascii .jhrz-estado{display:none!important}.anim-cyra-ascii .cyra-avatar-animation{display:flex}.anim-cyra-ascii .cyra-avatar-portrait{display:none}.anim-cyra-ascii .cyra-avatar-ascii{display:block}.anim-cyra-ascii .cyra-avatar-halo{inset:2%;background:radial-gradient(circle at 50% 48%,rgba(0,0,0,.08),rgba(0,0,0,.54) 68%,transparent 72%);box-shadow:0 0 24px color-mix(in srgb,var(--jhrz-color) 10%,transparent);opacity:.72}.anim-cyra-ascii .cyra-avatar-status{z-index:8;bottom:-1%}.anim-cyra-ascii[data-cyra-state="SPEAKING"] .cyra-avatar-speech{z-index:8;opacity:1}.anim-cyra-ascii[data-cyra-state="SPEAKING"] .cyra-avatar-speech i{animation:cyraSpeechBar .38s steps(3,end) infinite alternate}.anim-cyra-ascii[data-cyra-state="SPEAKING"] .cyra-avatar-halo{animation-duration:1.1s}.anim-cyra-ascii[data-cyra-state="LISTENING"] .cyra-avatar-thought,.anim-cyra-ascii[data-cyra-state="THINKING"] .cyra-avatar-thought{z-index:8;opacity:1}.anim-cyra-ascii[data-cyra-state="THINKING"] .cyra-avatar-halo{animation-duration:2.2s}
+
+/* CYRA Cerebro Digital: partículas confinadas en una silueta neural y reactivas al estado de voz. */
+.cyra-digital-brain-animation{display:none;position:absolute;inset:0;z-index:12;align-items:center;justify-content:center;pointer-events:none}
+.anim-digital-brain #esferaCanvas,.anim-digital-brain #threeNeuralContainer,.anim-digital-brain .jhrz-anillos,.anim-digital-brain .jhrz-estado,.anim-digital-brain .cyra-avatar-animation,.anim-digital-brain .cyra-neural-animation{display:none!important}
+.anim-digital-brain .cyra-digital-brain-animation{display:flex}
+.cyra-digital-brain-stage{position:relative;width:min(86%,440px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 0 22px rgba(45,225,255,.16))}
+.cyra-digital-brain-stage::before{content:'';position:absolute;inset:8%;border:1px solid rgba(80,221,255,.08);border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(50,220,255,.035) 0 1px,transparent 1px 22px);mask-image:radial-gradient(circle,#000 22%,transparent 73%)}
+.cyra-digital-brain-halo{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,rgba(70,230,255,.12),rgba(116,70,255,.055) 42%,transparent 70%);filter:blur(11px);animation:cyraDigitalHalo 4.8s ease-in-out infinite}
+#cyraDigitalBrainCanvas{position:absolute;inset:3%;width:94%;height:94%}
+.cyra-digital-brain-ring{position:absolute;inset:5%;border:1px dashed rgba(70,225,255,.18);border-radius:50%;animation:cyraDigitalRing 18s linear infinite}.cyra-digital-brain-ring::after{content:'';position:absolute;left:50%;top:-3px;width:6px;height:6px;border-radius:50%;background:#5cecff;box-shadow:0 0 12px #5cecff}
+.cyra-digital-brain-ring--two{inset:13%;border-color:rgba(187,85,255,.15);animation-direction:reverse;animation-duration:12s;transform:rotate(37deg)}
+.cyra-digital-brain-ring--two::after{background:#d45cff;box-shadow:0 0 12px #d45cff}
+.cyra-digital-brain-status{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;color:rgba(142,232,255,.78);font:700 8px/1.2 Consolas,monospace;letter-spacing:.18em;text-shadow:0 0 9px rgba(78,220,255,.42)}
+.anim-digital-brain[data-cyra-state="MUTED"] .cyra-digital-brain-stage{filter:grayscale(.25) brightness(.65) drop-shadow(0 0 10px rgba(45,225,255,.08))}
+.anim-digital-brain[data-cyra-state="LISTENING"] .cyra-digital-brain-halo{animation-duration:2.8s;opacity:.9}
+.anim-digital-brain[data-cyra-state="THINKING"] .cyra-digital-brain-stage{animation:cyraDigitalThink 1.7s ease-in-out infinite}.anim-digital-brain[data-cyra-state="THINKING"] .cyra-digital-brain-ring{animation-duration:8s;border-color:rgba(175,82,255,.35)}
+.anim-digital-brain[data-cyra-state="SPEAKING"] .cyra-digital-brain-stage{animation:cyraDigitalSpeak .52s ease-in-out infinite alternate;filter:drop-shadow(0 0 31px rgba(255,72,184,.28))}.anim-digital-brain[data-cyra-state="SPEAKING"] .cyra-digital-brain-halo{animation-duration:.7s;background:radial-gradient(circle,rgba(255,68,177,.2),rgba(94,116,255,.11) 43%,transparent 71%)}.anim-digital-brain[data-cyra-state="SPEAKING"] .cyra-digital-brain-ring{animation-duration:3.8s;border-color:rgba(255,82,180,.38)}
+@keyframes cyraDigitalHalo{50%{transform:scale(1.09);filter:blur(16px);opacity:.62}}
+@keyframes cyraDigitalRing{to{transform:rotate(360deg)}}
+@keyframes cyraDigitalThink{50%{transform:scale(1.025) translateY(-2px)}}
+@keyframes cyraDigitalSpeak{to{transform:scale(1.045);filter:drop-shadow(0 0 38px rgba(255,72,184,.36))}}
+@media(max-width:720px){.cyra-digital-brain-stage{width:min(94%,390px)}.cyra-digital-brain-status{font-size:7px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.cyra-digital-brain-animation *{animation-duration:8s!important}.cyra-digital-brain-ring{animation:none!important}}

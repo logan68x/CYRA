@@ -1,0 +1,45 @@
+/* CYRA digital: portrait from canonical references, driven by actual voice state. */
+[data-theme="cyra-digital"] { --accent: #67dfff; --cyra-accent: #67dfff; --jhrz-color: #67dfff; }
+.cyra-digital-avatar { display: none; }
+.anim-cyra-digital #esferaCanvas,
+.anim-cyra-digital #threeNeuralContainer,
+.anim-cyra-digital .jhrz-anillos,
+.anim-cyra-digital .jhrz-estado { display: none !important; }
+.anim-cyra-digital .cyra-digital-avatar {
+  display: block; position: absolute; inset: 2% 0; z-index: 7;
+  pointer-events: none; overflow: hidden; isolation: isolate;
+}
+.cyra-digital-portrait {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  object-position: center; transform-origin: 50% 75%;
+  -webkit-mask-image: linear-gradient(black 78%, transparent 100%);
+  mask-image: linear-gradient(black 78%, transparent 100%);
+  animation: cyraDigitalBreathe 6s ease-in-out infinite;
+}
+.cyra-digital-caption {
+  position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 95%; text-align: center;
+  padding: 16px 28px; border-radius: 20px;
+  background: linear-gradient(transparent, rgba(7,13,24,.94) 38%);
+  color: #bdefff; font: 10px/1.7 system-ui, sans-serif; letter-spacing: .12em;
+}
+.cyra-digital-kicker { display: block; color: #ffc378; font-size: 9px; letter-spacing: .3em; }
+.cyra-digital-caption strong { display: block; color: #f4f9ff; font-size: 30px; font-weight: 500; letter-spacing: .3em; padding-left: .3em; }
+.cyra-digital-bars { height: 26px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.cyra-digital-bars i { width: 3px; height: 4px; border-radius: 4px; background: #67dfff; box-shadow: 0 0 8px #67dfff80; }
+[data-cyra-state="SPEAKING"] .cyra-digital-bars i { animation: cyraDigitalVoice .45s ease-in-out infinite alternate; }
+[data-cyra-state="SPEAKING"] .cyra-digital-bars i:nth-child(2n) { animation-delay: -.3s; }
+[data-cyra-state="SPEAKING"] .cyra-digital-bars i:nth-child(3n) { animation-delay: -.15s; }
+[data-cyra-state="LISTENING"] .cyra-digital-portrait { filter: drop-shadow(0 0 14px #67dfff33); }
+[data-cyra-state="THINKING"] .cyra-digital-bars i { background: #ffbd70; animation: cyraDigitalThink 1.3s ease-in-out infinite; }
+[data-cyra-state="MUTED"] .cyra-digital-portrait { animation: none; filter: saturate(.75) brightness(.8); }
+@keyframes cyraDigitalBreathe { 50% { transform: translateY(-3px) scale(1.008); } }
+@keyframes cyraDigitalVoice { to { height: 23px; } }
+@keyframes cyraDigitalThink { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .cyra-digital-avatar * { animation: none !important; }
+}
+@media (max-width: 700px) {
+  .cyra-digital-caption { padding: 12px; font-size: 8px; }
+  .cyra-digital-caption strong { font-size: 23px; }
+}

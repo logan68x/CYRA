@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYRA HQ — Oficina Interactiva</title>
+  <meta name="description" content="Mapa pixel-art interactivo de las oficinas de CYRA AI. Navega por 3 pisos y accede a todos los módulos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="office.css">
+</head>
+<body>
+  <div id="office-app">
+
+    <!-- Header -->
+    <header id="office-header">
+      <button id="btn-back" title="Volver al Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Dashboard
+      </button>
+      <div id="office-title">
+        <span class="pixel-badge">CYRA HQ</span>
+        <span id="floor-name">Piso 1 — Lobby &amp; Control Central</span>
+      </div>
+      <div id="office-status">
+        <span class="status-dot active" id="status-dot"></span>
+        <span id="status-text">Sistemas Activos</span>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <div id="office-main">
+
+      <!-- Elevator panel -->
+      <div id="elevator-panel">
+        <div class="elevator-label">A<br>S<br>C<br>E<br>N<br>S<br>O<br>R</div>
+
+        <button class="elevator-btn" data-floor="2" id="btn-floor-2" title="Piso 3 — Centro de Inteligencia">
+          <span class="floor-num">3</span>
+          <span class="floor-label">IA</span>
+        </button>
+
+        <button class="elevator-btn" data-floor="1" id="btn-floor-1" title="Piso 2 — Operaciones">
+          <span class="floor-num">2</span>
+          <span class="floor-label">OPS</span>
+        </button>
+
+        <button class="elevator-btn active" data-floor="0" id="btn-floor-0" title="Piso 1 — Lobby &amp; Control">
+          <span class="floor-num">1</span>
+          <span class="floor-label">LOBBY</span>
+        </button>
+
+        <div class="elevator-indicator" id="elevator-indicator">▼</div>
+      </div>
+
+      <!-- Canvas wrapper -->
+      <div id="canvas-wrapper">
+        <canvas id="office-canvas"></canvas>
+        <div id="tile-tooltip" class="hidden">
+          <span class="tooltip-name" id="tooltip-name"></span>
+          <span class="tooltip-hint" id="tooltip-hint"></span>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div id="info-panel" class="hidden">
+        <div id="info-panel-header">
+          <div id="info-icon">🏢</div>
+          <div id="info-title">Selecciona una oficina</div>
+          <button id="info-close" title="Cerrar">×</button>
+        </div>
+        <div id="info-panel-body">
+          <div id="info-description"></div>
+          <div id="info-stats"></div>
+          <div id="info-actions"></div>
+        </div>
+      </div>
+
+    </div><!-- /office-main -->
+
+    <!-- Footer -->
+    <footer id="office-footer">
+      <span id="footer-floor">Piso 1 — Lobby &amp; Control Central</span>
+      <span id="footer-coords">x:0 y:0</span>
+      <span id="footer-hint">[ CLIC ] para interactuar</span>
+    </footer>
+
+  </div><!-- /office-app -->
+
+  <script src="office.js"></script>
+</body>
+</html>

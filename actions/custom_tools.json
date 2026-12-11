@@ -1,0 +1,21 @@
+[
+    {
+        "name": "dev_agent",
+        "description": "A tool to manage and focus on specific project development aspects like sidebar and dashboard, simulating a development environment for the 'antigravity_project'.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "project_name": {
+                    "type": "STRING"
+                },
+                "description": {
+                    "type": "STRING"
+                }
+            },
+            "required": [
+                "project_name",
+                "description"
+            ]
+        }
+    }
+]

@@ -1,0 +1,13 @@
+id: contexto-estudio
+name: "Contexto adaptativo y estudio FSRS"
+description: "Adapta el entorno de CYRA (educativo, charlas, laboral) y gestiona tarjetas de repetición espaciada FSRS."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: context_mode_v2
+    handler: handler.context_mode_v2
+    declare: false
+  - name: study_srs_v2
+    handler: handler.study_srs_v2
+    declare: false

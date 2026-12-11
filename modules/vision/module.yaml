@@ -1,0 +1,32 @@
+id: vision
+name: "Visión"
+description: "Análisis de pantalla, cámara y vigilancia visual."
+version: 1.1.0
+feature: vision
+enabled: true
+tools:
+  - name: screen_vision
+    handler: handler.screen_vision
+    declare: false
+  - name: screen_process
+    handler: handler.screen_process
+    declare: false
+  - name: camera_vision
+    handler: handler.camera_vision
+    declare: false
+  - name: vision_guardian
+    handler: handler.vision_guardian
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: screen_vision_v2
+    handler: handler.screen_vision_v2
+    declare: false
+  - name: screen_process_v2
+    handler: handler.screen_process_v2
+    declare: false
+  - name: camera_vision_v2
+    handler: handler.camera_vision_v2
+    declare: false
+  - name: vision_guardian_v2
+    handler: handler.vision_guardian_v2
+    declare: false

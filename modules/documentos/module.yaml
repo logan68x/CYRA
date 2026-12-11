@@ -1,0 +1,26 @@
+id: documentos
+name: "Documentos y archivos"
+description: "Creación, procesamiento y organización de documentos."
+version: 1.1.0
+feature: documents
+enabled: true
+tools:
+  - name: file_controller
+    handler: handler.file_controller
+    declare: false
+  - name: file_processor
+    handler: handler.file_processor
+    declare: false
+  - name: document_creator
+    handler: handler.document_creator
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: file_controller_v2
+    handler: handler.file_controller_v2
+    declare: false
+  - name: file_processor_v2
+    handler: handler.file_processor_v2
+    declare: false
+  - name: document_creator_v2
+    handler: handler.document_creator_v2
+    declare: false

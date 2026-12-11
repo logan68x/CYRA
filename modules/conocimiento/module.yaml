@@ -1,0 +1,20 @@
+id: conocimiento
+name: "Conocimiento"
+description: "Base de conocimiento y consulta de documentos PDF."
+version: 1.1.0
+feature: obsidian
+enabled: true
+tools:
+  - name: knowledge_base
+    handler: handler.knowledge_base
+    declare: false
+  - name: query_document_pdf
+    handler: handler.query_document_pdf
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: knowledge_base_v2
+    handler: handler.knowledge_base_v2
+    declare: false
+  - name: query_document_pdf_v2
+    handler: handler.query_document_pdf_v2
+    declare: false

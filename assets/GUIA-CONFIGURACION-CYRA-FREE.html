@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guía de configuración · CYRA Free</title>
+  <style>
+    :root{color-scheme:dark;--accent:#b46cff;--line:#47305d;--muted:#a397ae}*{box-sizing:border-box}body{margin:0;background:#08060d;color:#eee9f4;font:15px/1.6 Segoe UI,Arial,sans-serif}main{width:min(900px,92vw);margin:40px auto 70px}.brand{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em}h1{margin:8px 0;font-size:34px}h2{margin:0 0 8px;font-size:20px}.intro{color:var(--muted);max-width:720px}.notice{margin:24px 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#120d19}.steps{display:grid;gap:14px}.step{padding:22px;border:1px solid #302239;border-radius:14px;background:linear-gradient(145deg,#100b17,#0b0810)}.step header{display:flex;gap:14px;align-items:center}.number{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--accent);font-weight:800}.tag{margin-left:auto;padding:5px 9px;border:1px solid var(--line);border-radius:20px;color:#cfadf4;font-size:10px;font-weight:700}.step ol{margin:14px 0 0;padding-left:22px}.step li{margin:7px 0;color:#c4bacb}a{color:#ca99ff}code{padding:2px 6px;border-radius:5px;background:#211629;color:#e6c7ff}.check{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:14px}.check label{display:block;margin:8px 0;color:#cfc5d6}footer{margin-top:28px;color:#776d7e;font-size:12px}@media print{body{background:#fff;color:#111}.step,.notice,.check{background:#fff;border-color:#bbb}.step li,.intro,.check label{color:#333}a{color:#551a8b}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">CYRA TECHNOLOGY // CONFIGURACIÓN INICIAL</div>
+  <h1>Guía de configuración de CYRA Free</h1>
+  <p class="intro">Este documento está incluido en el programa y es de solo lectura. Configure primero Gemini para habilitar la inteligencia y la voz de CYRA. Gmail y Telegram son conexiones opcionales.</p>
+  <div class="notice"><strong>Seguridad:</strong> no envíe claves API, contraseñas ni tokens por chat. Escríbalos únicamente en los campos protegidos de Configuración de CYRA.</div>
+  <div class="steps">
+    <section class="step">
+      <header><span class="number">1</span><div><h2>Gemini API · obligatorio para voz e inteligencia</h2><span>Modelo habilitado en CYRA Free</span></div><span class="tag">PRIMERO</span></header>
+      <ol>
+        <li>Abra <a href="https://aistudio.google.com/app/apikey">Google AI Studio · API Keys</a> e inicie sesión con su cuenta de Google.</li>
+        <li>Cree una clave con <b>Create API key</b> y cópiela.</li>
+        <li>En CYRA abra <b>Configuración → Modelos &amp; APIs</b>.</li>
+        <li>Pegue la clave en <b>Gemini API Key</b> y pulse <b>Guardar cambios</b>.</li>
+        <li>Regrese al panel y hable con CYRA. La voz disponible en Free es <b>Kore</b>.</li>
+      </ol>
+    </section>
+    <section class="step">
+      <header><span class="number">2</span><div><h2>Gmail y Calendario · opcional</h2><span>Conexión mediante autorización de Google</span></div><span class="tag">OPCIONAL</span></header>
+      <ol>
+        <li>En CYRA abra <b>Configuración → Integraciones → Google</b>.</li>
+        <li>Si CYRA solicita credenciales, cree una aplicación de escritorio en <a href="https://console.cloud.google.com/apis/credentials">Google Cloud Console</a> y descargue <code>google_credentials.json</code>.</li>
+        <li>Cargue ese archivo en CYRA y pulse <b>Autorizar Gmail y Calendar</b>.</li>
+        <li>Complete el permiso en el navegador y vuelva a CYRA. El indicador debe mostrarse como conectado.</li>
+      </ol>
+    </section>
+    <section class="step">
+      <header><span class="number">3</span><div><h2>Telegram · opcional</h2><span>Bot privado para comunicarse con CYRA</span></div><span class="tag">OPCIONAL</span></header>
+      <ol>
+        <li>En Telegram abra <a href="https://t.me/BotFather">@BotFather</a> y envíe <code>/newbot</code>.</li>
+        <li>Elija el nombre y usuario del bot. BotFather entregará un token.</li>
+        <li>En CYRA abra <b>Configuración → Integraciones → Telegram</b>, pegue el token y guarde.</li>
+        <li>Envíe un mensaje al bot para comprobar la conexión. Restrinja los identificadores permitidos si CYRA ofrece esa opción.</li>
+      </ol>
+    </section>
+  </div>
+  <section class="check"><h2>Comprobación final</h2><label>□ Gemini figura configurado y CYRA responde con voz.</label><label>□ Google figura autorizado, si desea utilizar Gmail.</label><label>□ Telegram figura conectado, si desea utilizar el bot.</label><label>□ La cámara aparece disponible cuando ninguna otra aplicación la está usando.</label></section>
+  <footer>CYRA Free 2.0.12 · Guía local incluida con el instalador.</footer>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

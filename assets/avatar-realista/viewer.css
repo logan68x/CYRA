@@ -1,0 +1,11 @@
+.cyra-relief-stage{display:none}
+.anim-cyra-relief-preview #esferaCanvas,.anim-cyra-relief-preview #threeNeuralContainer,
+.anim-cyra-relief-preview .jhrz-anillos,.anim-cyra-relief-preview .jhrz-estado,
+.anim-cyra-relief-preview .cyra-portrait-stage{display:none!important}
+.anim-cyra-relief-preview .cyra-relief-stage{display:block;position:absolute;inset:1% 0;z-index:7}
+.cyra-relief-stage canvas,.cyra-relief-stage>img{width:100%;height:100%;object-fit:contain;position:absolute}
+.cyra-relief-stage.ready>img{display:none}
+.cyra-relief-stage canvas{touch-action:pan-y}
+.cyra-relief-label{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);padding:10px 18px;background:rgba(4,12,20,.88);border-radius:12px;text-align:center;color:#bdefff;font:11px/1.5 system-ui;pointer-events:none}
+.cyra-relief-label strong{display:block;font-size:23px;letter-spacing:.25em;color:#fff}
+.cyra-relief-label small{display:block;color:#efc48b;font-size:9px;white-space:nowrap}

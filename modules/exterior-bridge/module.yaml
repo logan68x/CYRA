@@ -1,0 +1,13 @@
+id: exterior-bridge
+name: "Puente exterior MCP, A2A y voz en tiempo real"
+description: "Consulta estado exterior (MCP, A2A, pipeline de voz) y federa tareas A2A con confirmacion humana."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: exterior_status_v2
+    handler: handler.exterior_status_v2
+    declare: false
+  - name: a2a_dispatch_v2
+    handler: handler.a2a_dispatch_v2
+    declare: false

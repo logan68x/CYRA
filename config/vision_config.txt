@@ -1,0 +1,9 @@
+Vision config for CYRA
+Enabled: true
+Default provider: gemini
+Primary model: gemini-2.5-flash
+Fallback model: gemini-2.0-flash
+Camera max width: 768
+Camera quality: 75
+Timeout: 8000ms
+Warm up frames: 1

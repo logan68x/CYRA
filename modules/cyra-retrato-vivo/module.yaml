@@ -1,0 +1,15 @@
+id: cyra-retrato-vivo
+name: "CYRA Retrato Vivo"
+description: "Retrato original animado, fondo transparente, parpadeo y labios aproximados a partir del audio. No es una malla 3D."
+version: 1.1.0-beta.1
+feature: cyra_live_portrait
+license_product: cyra-retrato-vivo
+enabled: true
+tools:
+  - name: cyra_portrait_status
+    handler: handler.cyra_portrait_status
+    declare: false
+  # v2 — adoptada con @cyra_tool (Camino 1).
+  - name: cyra_portrait_status_v2
+    handler: handler.cyra_portrait_status_v2
+    declare: false

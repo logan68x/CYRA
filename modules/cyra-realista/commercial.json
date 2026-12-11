@@ -1,0 +1,13 @@
+{
+  "module_id": "cyra-realista",
+  "name": "CYRA Realista",
+  "price": 15,
+  "currency": "USD",
+  "billing": "one_time",
+  "availability": "in_development",
+  "published": false,
+  "checkout_urls": {"AR": "", "INTL": ""},
+  "included_in_base_plans": false,
+  "activation": "CYRAM1 signed license bound to account",
+  "requires": "Future CYRA Realista renderer and compatible desktop application"
+}

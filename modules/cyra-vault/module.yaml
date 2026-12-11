@@ -1,0 +1,31 @@
+id: cyra-vault
+name: "Bóveda cifrada del usuario"
+description: "Almacena secretos del usuario (claves, recovery codes, notas sensibles) cifrados con AES-256-GCM."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: user_vault
+    handler: handler.user_vault
+    declare: false
+  - name: vault_open_v2
+    handler: handler.vault_open_v2
+    declare: false
+  - name: vault_lock_v2
+    handler: handler.vault_lock_v2
+    declare: false
+  - name: vault_store_v2
+    handler: handler.vault_store_v2
+    declare: false
+  - name: vault_retrieve_v2
+    handler: handler.vault_retrieve_v2
+    declare: false
+  - name: vault_list_v2
+    handler: handler.vault_list_v2
+    declare: false
+  - name: vault_delete_v2
+    handler: handler.vault_delete_v2
+    declare: false
+  - name: vault_status_v2
+    handler: handler.vault_status_v2
+    declare: false

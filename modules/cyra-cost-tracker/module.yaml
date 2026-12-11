@@ -1,0 +1,19 @@
+id: cyra-cost-tracker
+name: "Contabilidad de costos de APIs"
+description: "Trackea gasto por modelo y servicio (Gemini, Claude, GPT, Ollama, etc.)."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: cost_tracker
+    handler: handler.cost_tracker
+    declare: false
+  - name: cost_record_v2
+    handler: handler.cost_record_v2
+    declare: false
+  - name: cost_summary_v2
+    handler: handler.cost_summary_v2
+    declare: false
+  - name: cost_alerts_v2
+    handler: handler.cost_alerts_v2
+    declare: false

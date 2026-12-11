@@ -1,0 +1,115 @@
+{
+  "source_video": "Wan futuristic CYRA",
+  "references": [
+    {
+      "file": "cyra-portrait-smile-front-f000.png",
+      "type": "portrait",
+      "frame": 0,
+      "source": "frame-000-00.00s.png",
+      "size": [
+        1168,
+        1460
+      ]
+    },
+    {
+      "file": "cyra-portrait-gesture-front-f040.png",
+      "type": "portrait",
+      "frame": 40,
+      "source": "frame-040-01.33s.png",
+      "size": [
+        1168,
+        1460
+      ]
+    },
+    {
+      "file": "cyra-portrait-arms-crossed-warm-f075.png",
+      "type": "portrait",
+      "frame": 75,
+      "source": "frame-075-02.50s.png",
+      "size": [
+        1168,
+        1460
+      ]
+    },
+    {
+      "file": "cyra-portrait-neutral-soft-f100.png",
+      "type": "portrait",
+      "frame": 100,
+      "source": "frame-100-03.33s.png",
+      "size": [
+        1168,
+        1460
+      ]
+    },
+    {
+      "file": "cyra-portrait-neutral-defined-f120.png",
+      "type": "portrait",
+      "frame": 120,
+      "source": "frame-120-04.00s.png",
+      "size": [
+        1168,
+        1460
+      ]
+    },
+    {
+      "file": "cyra-face-smile-front-f000.png",
+      "type": "face",
+      "frame": 0,
+      "source": "frame-000-00.00s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "cyra-face-warm-front-f075.png",
+      "type": "face",
+      "frame": 75,
+      "source": "frame-075-02.50s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "cyra-face-neutral-soft-f100.png",
+      "type": "face",
+      "frame": 100,
+      "source": "frame-100-03.33s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "cyra-face-neutral-defined-f120.png",
+      "type": "face",
+      "frame": 120,
+      "source": "frame-120-04.00s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "cyra-detail-armor-core-f000.png",
+      "type": "detail",
+      "frame": 0,
+      "source": "frame-000-00.00s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "file": "cyra-detail-armor-crossed-arms-f075.png",
+      "type": "detail",
+      "frame": 75,
+      "source": "frame-075-02.50s.png",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ]
+}

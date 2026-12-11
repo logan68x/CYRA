@@ -1,0 +1,14 @@
+id: telegram
+name: "Mensajería (Telegram/Discord/etc.)"
+description: "Envío de mensajes de texto por Telegram, Discord y otras plataformas."
+version: 1.1.0
+feature: telegram
+enabled: true
+tools:
+  - name: send_message
+    handler: handler.send_message
+    declare: false
+  # v2 — adoptada con @cyra_tool (Camino 1).
+  - name: send_message_v2
+    handler: handler.send_message_v2
+    declare: false

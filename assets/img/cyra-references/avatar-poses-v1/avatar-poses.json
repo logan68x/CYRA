@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "identity": "CYRA Wan canonical",
+  "poses": [
+    {
+      "file": "cyra-avatar-01-neutral-front.png",
+      "pose": "neutral-front",
+      "description": "Neutral frontal, brazos relajados",
+      "size": [
+        682,
+        1536
+      ]
+    },
+    {
+      "file": "cyra-avatar-02-greeting.png",
+      "pose": "greeting",
+      "description": "Saludo con mano levantada",
+      "size": [
+        682,
+        1536
+      ]
+    },
+    {
+      "file": "cyra-avatar-03-presenting.png",
+      "pose": "presenting",
+      "description": "Presentando con mano abierta",
+      "size": [
+        682,
+        1536
+      ]
+    },
+    {
+      "file": "cyra-avatar-04-listening.png",
+      "pose": "listening",
+      "description": "Escuchando atentamente",
+      "size": [
+        682,
+        1536
+      ]
+    },
+    {
+      "file": "cyra-avatar-05-pointing.png",
+      "pose": "pointing",
+      "description": "Señalando una interfaz",
+      "size": [
+        682,
+        1536
+      ]
+    },
+    {
+      "file": "cyra-avatar-06-arms-crossed.png",
+      "pose": "arms-crossed",
+      "description": "Postura segura con brazos cruzados",
+      "size": [
+        682,
+        1536
+      ]
+    }
+  ]
+}

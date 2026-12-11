@@ -1,0 +1,21 @@
+id: instagram
+name: "Instagram & Reels"
+description: "Campañas, generación de imágenes/reels y publicación."
+version: 1.1.0
+feature: instagram
+enabled: true
+dependencies: ["requests", "ffmpeg"]
+tools:
+  - name: social_media
+    handler: handler.social_media
+    declare: false
+  - name: tiktok_analyzer
+    handler: handler.tiktok_analyzer
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: social_media_v2
+    handler: handler.social_media_v2
+    declare: false
+  - name: tiktok_analyzer_v2
+    handler: handler.tiktok_analyzer_v2
+    declare: false

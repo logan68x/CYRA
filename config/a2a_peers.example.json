@@ -1,0 +1,14 @@
+{
+  "a2aPeers": {
+    "research_peer": {
+      "enabled": false,
+      "endpoint": "http://127.0.0.1:9120",
+      "allow_localhost": true,
+      "confirm_required": true,
+      "headers": {
+        "Authorization": "Bearer ENV:A2A_RESEARCH_TOKEN"
+      },
+      "description": "Agente remoto compatible con a2aproject/A2A para investigacion o delegacion colaborativa."
+    }
+  }
+}

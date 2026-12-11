@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "github": {
+      "enabled": false,
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ENV:GITHUB_TOKEN"
+      },
+      "feature": "github",
+      "confirm_required": true,
+      "description": "GitHub MCP Server (repositorios, issues, pull requests, búsqueda de código)."
+    },
+    "playwright": {
+      "enabled": false,
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {},
+      "feature": "browser",
+      "confirm_required": true,
+      "description": "Microsoft Playwright MCP para navegación web estructurada mediante Accessibility Tree."
+    },
+    "google_workspace": {
+      "enabled": false,
+      "transport": "stdio",
+      "command": "uvx",
+      "args": ["workspace-mcp"],
+      "env": {
+        "GOOGLE_OAUTH_CLIENT_ID": "ENV:GOOGLE_CLIENT_ID",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "ENV:GOOGLE_CLIENT_SECRET"
+      },
+      "feature": "google",
+      "confirm_required": true,
+      "description": "Google Workspace MCP (Gmail, Calendar, Drive, Docs, Sheets)."
+    },
+    "homeassistant": {
+      "enabled": false,
+      "transport": "http",
+      "url": "http://127.0.0.1:8123/mcp_server/sse",
+      "headers": {
+        "Authorization": "Bearer ENV:HOMEASSISTANT_TOKEN"
+      },
+      "feature": "admin_policies",
+      "confirm_required": true,
+      "description": "Home Assistant MCP para domótica real en reemplazo del stub smart_home."
+    }
+  }
+}

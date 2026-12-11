@@ -1,0 +1,14 @@
+id: imagen
+name: "Generación de imágenes (ComfyUI)"
+description: "Generación visual local compartida con ComfyUI Desktop."
+version: 1.1.0
+feature: image_generation
+enabled: true
+tools:
+  - name: image_generation
+    handler: handler.image_generation
+    declare: false
+  # v2 — adoptada con @cyra_tool. Sprint 2 ejemplo.
+  - name: image_generation_v2
+    handler: handler.image_generation_v2
+    declare: false

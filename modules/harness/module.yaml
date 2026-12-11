@@ -1,0 +1,30 @@
+id: deepseek-harness
+name: "DeepSeek Harness"
+description: "Fallback seguro y planes de mejora revisables mediante DeepSeek Harness."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: deepseek_harness_status
+    description: "Comprueba si el DeepSeek Harness local está disponible para fallback."
+    handler: handler.harness_status_tool
+    parameters:
+      type: OBJECT
+      properties: {}
+      required: []
+  - name: deepseek_harness_improvement_plan
+    description: "Solicita a DeepSeek Harness un plan de mejora sin aplicar cambios automáticamente."
+    handler: handler.harness_improvement_plan_tool
+    parameters:
+      type: OBJECT
+      properties:
+        goal:
+          type: STRING
+          description: "Objetivo de mejora de CYRA."
+        files:
+          type: ARRAY
+          items:
+            type: STRING
+          description: "Archivos relevantes opcionales."
+      required:
+        - goal

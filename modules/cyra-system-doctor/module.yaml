@@ -1,0 +1,16 @@
+id: cyra-system-doctor
+name: "Doctor del sistema CYRA"
+description: "Diagnóstico integral y auto-sanación conservadora (logs, backups, cifrado)."
+version: 1.0.0
+feature: chat
+enabled: true
+tools:
+  - name: system_doctor
+    handler: handler.system_doctor
+    declare: false
+  - name: system_doctor_diagnose_v2
+    handler: handler.system_doctor_diagnose_v2
+    declare: false
+  - name: system_doctor_heal_v2
+    handler: handler.system_doctor_heal_v2
+    declare: false

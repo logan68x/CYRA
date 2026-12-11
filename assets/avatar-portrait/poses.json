@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "kind": "portrait-animation",
+  "source_sha256": "f4912dd61c4e47144896dbaec89e0f12e6bb007730b27eee999c316c5f34aa5b",
+  "width": 772,
+  "height": 836,
+  "mouth": {
+    "sil": {
+      "file": "mouth-sil.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "PP": {
+      "file": "mouth-PP.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "FF": {
+      "file": "mouth-FF.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "TH": {
+      "file": "mouth-TH.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "DD": {
+      "file": "mouth-DD.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "kk": {
+      "file": "mouth-kk.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "CH": {
+      "file": "mouth-CH.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "SS": {
+      "file": "mouth-SS.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "nn": {
+      "file": "mouth-nn.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "RR": {
+      "file": "mouth-RR.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "aa": {
+      "file": "mouth-aa.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "E": {
+      "file": "mouth-E.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "I": {
+      "file": "mouth-I.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "O": {
+      "file": "mouth-O.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    },
+    "U": {
+      "file": "mouth-U.png",
+      "rect": [
+        288,
+        335,
+        188,
+        126
+      ]
+    }
+  },
+  "blink": [
+    {
+      "file": "blink-1.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-2.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-3.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-4.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-5.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-6.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-7.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    },
+    {
+      "file": "blink-8.png",
+      "rect": [
+        267,
+        237,
+        217,
+        69
+      ]
+    }
+  ],
+  "expressions": {
+    "attentive": {
+      "file": "expression-attentive.png",
+      "rect": [
+        267,
+        208,
+        217,
+        61
+      ]
+    },
+    "thinking": {
+      "file": "expression-thinking.png",
+      "rect": [
+        267,
+        208,
+        217,
+        61
+      ]
+    }
+  },
+  "method": "LivePortrait lip aperture and eye retargeting; manual reference crop and ratios",
+  "limitations": [
+    "2D facial patches, not 3D mesh",
+    "Lip poses approximate; aperture only, no full phonetic articulation",
+    "Generated foreground mask needs edge QA",
+    "No runtime neural model required"
+  ]
+}

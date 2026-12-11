@@ -1,0 +1,44 @@
+id: browser
+name: "Navegación web"
+description: "Búsqueda web, navegación autónoma, clic visual y vuelos."
+version: 1.1.0
+feature: browser
+enabled: true
+tools:
+  - name: browser_control
+    handler: handler.browser_control
+    declare: false
+  - name: visual_click
+    handler: handler.visual_click
+    declare: false
+  - name: web_search
+    handler: handler.web_search
+    declare: false
+  - name: agent_reach
+    handler: handler.agent_reach
+    declare: false
+  - name: flight_finder
+    handler: handler.flight_finder
+    declare: false
+  - name: web_navigator
+    handler: handler.web_navigator
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: browser_control_v2
+    handler: handler.browser_control_v2
+    declare: false
+  - name: visual_click_v2
+    handler: handler.visual_click_v2
+    declare: false
+  - name: web_search_v2
+    handler: handler.web_search_v2
+    declare: false
+  - name: agent_reach_v2
+    handler: handler.agent_reach_v2
+    declare: false
+  - name: flight_finder_v2
+    handler: handler.flight_finder_v2
+    declare: false
+  - name: web_navigator_v2
+    handler: handler.web_navigator_v2
+    declare: false

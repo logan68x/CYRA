@@ -1,0 +1,5 @@
+.cyra3d-stage{display:none;position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.anim-cyra-avatar3d .cyra3d-stage{display:block}
+.cyra3d-stage canvas{display:block;width:100%;height:100%}
+.cyra3d-status{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);max-width:90%;padding:7px 14px;border-radius:12px;background:#08111bcc;color:#bdefff;font:11px/1.5 system-ui;text-align:center}
+.anim-cyra-avatar3d #esferaCanvas,.anim-cyra-avatar3d #threeNeuralContainer,.anim-cyra-avatar3d .jhrz-anillos,.anim-cyra-avatar3d .jhrz-estado{display:none!important}

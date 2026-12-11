@@ -1,0 +1,120 @@
+# Configuración privada y estado local de cada instalación
+config/*.json
+config/*.jsonl
+!config/*.example.json
+!config/install_requirements.json
+!config/package_manifest.json
+config/unauthorized_faces/
+config/.webview/
+config/.webview_cyra/
+
+# Tokens y credenciales de servicios externos
+config/*token*.json
+config/google_credentials.json
+config/credentials.json
+config/.encryption.key
+config/*.key
+.secrets.md
+*.secret*
+.env
+.env.local
+config/whatsapp_auth.json
+
+# Archivos generados y temporales
+__pycache__/
+*.pyc
+*.log
+*.tmp
+CYRA.log
+CYRA_new.log
+logs/
+storage/
+datos/
+
+# Config privada y estado local (NO SUBIR)
+config/*.json
+!config/*.example.json
+logs/
+CYRA.log
+CYRA_new.log
+
+# --- setup dsh-superagent: exclusiones de peso/basura ---
+.pnpm-store/
+node_modules/
+__pycache__/
+*.py[cod]
+build/
+.build-free/
+release/
+backups/
+trash/
+temp/
+tmp/
+scratch/
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+.env
+.env.*
+!.env.example
+*.log
+nul
+
+# --- exclusiones definitivas (setup dsh-superagent, pase 2) ---
+build-verification/
+release/
+work/
+dist-packages/
+tools/
+whatsapp_service/
+build-resources/
+Hermes3D/
+storage/
+models/
+golf3d/
+deploy2/
+.speech-local/
+*.blend
+*.blend1
+*.msix
+*.msi
+*.whl
+*.onnx
+*.safetensors
+*.gguf
+*.pth
+*.bin
+
+# --- secretos y datos personales (pase 3) ---
+config/*.enc*
+config/*.bak
+memory/long_term.json
+memory/long_term_private*.json
+memory/operational.sqlite3*
+memory/deep_memory*.sqlite3*
+memory/study_fsrs*.sqlite3*
+memory/operational_reports/
+conversations/
+core/Knowledge/Obsidian/Grupo - *
+ARCHITECTURE/Mind/*.pdf
+deploy/backup_billing.sql
+deploy/billingpro_database.sql
+deploy/billingpro/config/config.php
+
+# --- logs de WiFi del vault (pase 4) ---
+core/Knowledge/Obsidian/*WiFi*
+core/Knowledge/Obsidian/*wifi*
+
+# --- conversaciones privadas de grupos (solo Vault local) ---
+VAULT_CYRA/Grupos/*/
+VAULT_CYRA/Grupos/.estado.json
+
+# --- excepciones: configuracion sin secretos que si debe versionarse ---
+!config/frases_cyra.json
+!config/personality_profiles.json
+
+VAULT_CYRA/Grupos/.log.txt
+testkey.tmp
+python-*-amd64.exe

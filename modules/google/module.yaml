@@ -1,0 +1,32 @@
+id: google
+name: "Google Suite"
+description: "Gmail, Drive, Maps y Calendar."
+version: 1.1.0
+feature: google
+enabled: true
+tools:
+  - name: gmail_control
+    handler: handler.gmail_control
+    declare: false
+  - name: google_drive
+    handler: handler.google_drive
+    declare: false
+  - name: google_maps
+    handler: handler.google_maps
+    declare: false
+  - name: google_calendar
+    handler: handler.google_calendar
+    declare: false
+  # v2 — adoptadas con @cyra_tool (Camino 1).
+  - name: gmail_control_v2
+    handler: handler.gmail_control_v2
+    declare: false
+  - name: google_drive_v2
+    handler: handler.google_drive_v2
+    declare: false
+  - name: google_maps_v2
+    handler: handler.google_maps_v2
+    declare: false
+  - name: google_calendar_v2
+    handler: handler.google_calendar_v2
+    declare: false

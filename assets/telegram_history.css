@@ -1,0 +1,28 @@
+.cyra-telegram-history {
+  width: min(1050px, 94vw); max-height: 88vh; box-sizing: border-box;
+  overflow: auto; border: 1px solid var(--cyra-accent, #06b6d4); border-radius: 16px;
+  background: var(--bg, #050505); color: var(--text-primary, #f5f7fb);
+  padding: 24px; font: 14px/1.5 system-ui, sans-serif;
+}
+.cyra-telegram-history::backdrop { background: rgba(0, 0, 0, .72); }
+.cyra-telegram-history header, .telegram-history-actions { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.cyra-telegram-history h2 { margin: 0; font-size: 22px; }
+.cyra-telegram-history select { display: block; width: 100%; margin: 8px 0 16px; }
+.cyra-telegram-history select, .cyra-telegram-history button {
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--cyra-accent, #06b6d4);
+  background: var(--surface, #151b22); color: inherit; font: inherit;
+}
+.cyra-telegram-history option { background: #151b22; color: #f5f7fb; }
+.cyra-telegram-history button { cursor: pointer; }
+.cyra-telegram-history button:disabled { opacity: .45; cursor: default; }
+.cyra-telegram-history :focus-visible { outline: 2px solid var(--cyra-accent, #06b6d4); outline-offset: 3px; }
+.telegram-history-messages article { border-left: 2px solid var(--cyra-accent, #06b6d4); padding: 8px 16px; margin: 12px 0; background: rgba(255,255,255,.035); }
+.telegram-history-messages .is-archived { border-color: #69717d; }
+.telegram-history-messages h3 { font-size: 12px; font-weight: 500; color: var(--text-secondary, #b8c5d4); overflow-wrap: anywhere; }
+.telegram-history-messages p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.telegram-history-confirm { padding: 12px; border: 1px solid var(--cyra-accent, #06b6d4); margin-top: 12px; border-radius: 8px; }
+.telegram-history-confirm button { margin-right: 8px; }
+@media (max-width: 600px) {
+  .cyra-telegram-history { padding: 16px; }
+  .telegram-history-actions { flex-wrap: wrap; }
+}

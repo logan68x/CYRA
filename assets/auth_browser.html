@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYRA — Conectar cuenta</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 50% 30%, #0b1b2b, #05070d);
+      color: #e6f6fb; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .card {
+      max-width: 420px; padding: 40px 32px; border-radius: 18px;
+      background: rgba(13,20,33,0.85); border: 1px solid rgba(34,211,238,0.25);
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+    h1 { color: #22d3ee; letter-spacing: 3px; margin-bottom: 8px; }
+    p { color: #9fb4c6; font-size: 14px; margin: 10px 0; }
+    .spinner {
+      width: 34px; height: 34px; margin: 18px auto;
+      border: 3px solid rgba(34,211,238,0.2); border-top-color: #22d3ee;
+      border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ok { color: #22c55e; font-size: 20px; font-weight: 600; }
+    .err { color: #ff5c7a; }
+    button {
+      margin-top: 18px; padding: 12px 22px; border: 1px solid rgba(34,211,238,0.3);
+      border-radius: 10px; background: rgba(255,255,255,0.05); color: #e6f6fb;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      transition: .2s;
+    }
+    button:hover { background: rgba(255,255,255,0.1); border-color: #22d3ee; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    button svg { width: 20px; height: 20px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CYRA-HRZ</h1>
+    <div id="content">
+      <div class="spinner"></div>
+      <p id="status">Conectando con tu cuenta…</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, setPersistence, browserLocalPersistence,
+      signInWithPopup, GoogleAuthProvider, GithubAuthProvider
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = __CYRA_FIREBASE_CONFIG__;
+    const authNonce = __CYRA_AUTH_NONCE__;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    auth.languageCode = "es";
+    try { await setPersistence(auth, browserLocalPersistence); } catch (e) {}
+
+    const statusEl = document.getElementById("status");
+    const contentEl = document.getElementById("content");
+
+    function setStatus(text) {
+      const el = document.getElementById("status");
+      if (el) el.textContent = text;
+    }
+
+    // Intenta cerrar la pestaña automáticamente. Como fallback (algunos
+    // navegadores no permiten cerrar pestañas abiertas por el sistema),
+    // muestra un mensaje breve.
+    function autoClose(mensaje) {
+      contentEl.innerHTML = '<p class="ok" style="font-size:16px;">' + mensaje + '</p><p>Vuelve a CYRA-HRZ.</p>';
+      setTimeout(function() {
+        try { window.open('', '_self'); window.close(); } catch (e) {}
+        try { window.close(); } catch (e) {}
+      }, 900);
+    }
+
+    function showResult(ok, text) {
+      if (ok) {
+        autoClose("¡Cuenta conectada!");
+      } else {
+        contentEl.innerHTML = '<p class="err" style="font-size:15px;">' + text + '</p><p>Esta ventana se cerrará. Reintenta desde CYRA-HRZ.</p>';
+        setTimeout(function() {
+          try { window.open('', '_self'); window.close(); } catch (e) {}
+          try { window.close(); } catch (e) {}
+        }, 2200);
+      }
+    }
+
+    function getProvider() {
+      const params = new URLSearchParams(location.search);
+      const p = params.get("provider") || "google";
+      return p === "github" ? new GithubAuthProvider() : new GoogleAuthProvider();
+    }
+    function providerName() {
+      const params = new URLSearchParams(location.search);
+      return params.get("provider") || "google";
+    }
+
+    async function ensureUserDoc(user) {
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        try {
+          await updateDoc(ref, {
+            lastLogin: serverTimestamp(),
+            email: user.email || snap.data().email || "",
+            name: user.displayName || snap.data().name || "",
+            photoURL: user.photoURL || snap.data().photoURL || ""
+          });
+        } catch (e) {}
+        return snap.data();
+      }
+      const data = {
+        plan: "Free", creditsTotal: 0, creditsUsed: 0,
+        name: user.displayName || (user.email || "").split("@")[0] || "Usuario",
+        email: user.email || "", photoURL: user.photoURL || "",
+        createdAt: serverTimestamp(), lastLogin: serverTimestamp()
+      };
+      await setDoc(ref, data);
+      return data;
+    }
+
+    async function sendToApp(payload) {
+      try {
+        const r = await fetch("/callback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, nonce: authNonce })
+        });
+        return await r.json();
+      } catch (e) {
+        return { ok: false, error: String(e) };
+      }
+    }
+
+    function friendly(err) {
+      const code = (err && err.code) || "";
+      const map = {
+        "auth/popup-closed-by-user": "Cerraste la ventana antes de terminar.",
+        "auth/cancelled-popup-request": "Se canceló el inicio de sesión.",
+        "auth/account-exists-with-different-credential": "Ya existe una cuenta con ese correo usando otro método.",
+        "auth/operation-not-allowed": "Este método no está habilitado en Firebase.",
+        "auth/network-request-failed": "Error de red. Revisa tu conexión."
+      };
+      return map[code] || (err && err.message) || "Ocurrió un error.";
+    }
+
+    async function processUser(user) {
+      setStatus("Verificando tu cuenta…");
+      let userDoc = null;
+      try {
+        userDoc = await ensureUserDoc(user);
+      } catch (e) {
+        await reportError("No se pudo leer tu perfil: " + friendly(e));
+        return;
+      }
+      const payload = {
+        uid: user.uid,
+        email: user.email || "",
+        name: (userDoc && userDoc.name) || user.displayName || "",
+        photoURL: user.photoURL || "",
+        plan: (userDoc && userDoc.plan) || "Free",
+        provider: providerName(),
+        // Refresh token para re-verificar el plan en cada arranque desde Python.
+        refreshToken: (user.stsTokenManager && user.stsTokenManager.refreshToken) || user.refreshToken || ""
+      };
+      const res = await sendToApp(payload);
+      if (res && res.ok) showResult(true, "¡Cuenta conectada!");
+      else await reportError("No se pudo conectar: " + ((res && res.error) || "?"));
+    }
+
+    // El login se dispara con un CLIC del usuario (así el navegador no bloquea
+    // el popup). El popup usa postMessage, no cookies de terceros, por lo que
+    // no entra en bucle como el redirect.
+    async function reportError(text) {
+      // Avisar a la app del error para que reactive los botones de login.
+      try {
+        await fetch("/callback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ error: text, nonce: authNonce })
+        });
+      } catch (e) {}
+      showResult(false, text);
+    }
+
+    async function doLogin() {
+      const btn = document.getElementById("btnContinuar");
+      if (btn) btn.disabled = true;
+      contentEl.innerHTML = '<div class="spinner"></div><p id="status">Selecciona tu cuenta en la ventana emergente…</p>';
+      try {
+        const cred = await signInWithPopup(auth, getProvider());
+        if (!cred || !cred.user || !cred.user.uid) {
+          await reportError("No se pudo obtener la cuenta.");
+          return;
+        }
+        await processUser(cred.user);
+      } catch (err) {
+        await reportError(friendly(err));
+      }
+    }
+
+    const LOGO_GOOGLE = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>';
+    const LOGO_GITHUB = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>';
+
+    function showStart() {
+      const esGithub = providerName() === "github";
+      const nombre = esGithub ? "GitHub" : "Google";
+      const logo = esGithub ? LOGO_GITHUB : LOGO_GOOGLE;
+      contentEl.innerHTML =
+        '<p>Inicia sesión con tu cuenta de ' + nombre + ' para conectar CYRA-HRZ.</p>' +
+        '<button id="btnContinuar">' + logo + '<span>Continuar con ' + nombre + '</span></button>';
+      document.getElementById("btnContinuar").addEventListener("click", doLogin);
+    }
+
+    showStart();
+  </script>
+</body>
+</html>

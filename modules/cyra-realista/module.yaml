@@ -1,0 +1,8 @@
+id: cyra-realista
+name: "CYRA Realista"
+description: "Nueva reconstrucción de CYRA basada en su imagen maestra. En desarrollo; visor no disponible."
+version: 0.1.0-planned
+feature: cyra_realistic_avatar
+license_product: cyra-realista
+enabled: false
+tools: []

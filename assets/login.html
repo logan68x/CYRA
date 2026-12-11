@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYRA — Iniciar sesión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cyan: #8b5cf6;
+      --cyan-soft: rgba(139, 92, 246, 0.15);
+      --cyan-glow: rgba(139, 92, 246, 0.55);
+      --bg: #0b0717;
+      --panel: rgba(20, 14, 38, 0.90);
+      --border: rgba(139, 92, 246, 0.25);
+      --txt: #f3f4f6;
+      --muted: #9ca3af;
+      --err: #ff5c7a;
+      --ok: #34d399;
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139,92,246,0.15), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(139,92,246,0.10), transparent 45%),
+        var(--bg);
+      color: var(--txt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 480px;
+      padding: 32px;
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-shadow: 0 0 18px var(--cyan-glow);
+    }
+    .brand p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 40px rgba(0,0,0,0.55);
+    }
+    .tabs { display: flex; margin-bottom: 22px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .tab {
+      flex: 1; padding: 10px; text-align: center; cursor: pointer;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      background: transparent; border: none; transition: .2s;
+    }
+    .tab.active { background: var(--cyan-soft); color: var(--cyan); }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 6px; }
+    input {
+      width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 10px; color: var(--txt);
+      font-size: 14px; font-family: inherit; outline: none; transition: .2s;
+    }
+    input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-soft); }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 44px; }
+    .pass-wrap input::-ms-reveal,
+    .pass-wrap input::-ms-clear { display: none; }
+    .toggle-pass {
+      position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; padding: 0; background: transparent;
+      border: none; border-radius: 8px; color: var(--muted); cursor: pointer; transition: .2s;
+    }
+    .toggle-pass:hover { color: var(--cyan); background: var(--cyan-soft); }
+    .toggle-pass .hidden { display: none; }
+    .btn-primary {
+      margin-top: 22px; width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer; transition: .2s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); box-shadow: 0 0 22px rgba(139,92,246,0.5); }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-secondary {
+      margin-top: 10px; width: 100%; padding: 11px;
+      background: transparent;
+      color: var(--muted); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s;
+    }
+    .btn-secondary:hover { color: var(--cyan); border-color: var(--cyan); background: var(--cyan-soft); }
+    .msg { margin-top: 14px; font-size: 13px; text-align: center; color: var(--err); min-height: 18px; }
+    .msg:empty { margin-top: 0; min-height: 0; }
+    .msg.ok { color: var(--ok); }
+    .spinner {
+      display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+
+    /* ── Sección de Reconocimiento Facial ── */
+    #faceSection {
+      text-align: center;
+    }
+    .face-preview-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #0a0515;
+      margin-bottom: 16px;
+    }
+    .face-preview-container img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    .face-preview-container .placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      color: var(--muted); font-size: 14px;
+    }
+    .face-preview-container .placeholder svg {
+      width: 48px; height: 48px; opacity: 0.4;
+    }
+
+    /* Efecto de escaneo */
+    .scan-line {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 12px var(--cyan), 0 0 30px var(--cyan-glow);
+      animation: scanDown 2.5s ease-in-out infinite;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scan-line.active { opacity: 1; }
+    @keyframes scanDown {
+      0% { top: 0; }
+      50% { top: 95%; }
+      100% { top: 0; }
+    }
+
+    /* Corners overlay */
+    .scan-corners {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .scan-corners::before,
+    .scan-corners::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: var(--cyan);
+      border-style: solid;
+    }
+    .scan-corners::before {
+      top: 12px; left: 12px;
+      border-width: 2px 0 0 2px;
+    }
+    .scan-corners::after {
+      top: 12px; right: 12px;
+      border-width: 2px 2px 0 0;
+    }
+    .scan-corners-bottom::before,
+    .scan-corners-bottom::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: var(--cyan);
+      border-style: solid;
+    }
+    .scan-corners-bottom::before {
+      bottom: 12px; left: 12px;
+      border-width: 0 0 2px 2px;
+    }
+    .scan-corners-bottom::after {
+      bottom: 12px; right: 12px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .face-status-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      min-height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1.4;
+    }
+    .face-status-text.detected { color: var(--ok); }
+    .face-status-text.error { color: var(--err); }
+    .face-status-text.identifying { color: var(--cyan); }
+
+    /* Face register modal */
+    #faceRegisterModal {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+    .register-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    }
+    .register-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .register-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .register-progress {
+      background: rgba(255,255,255,0.06);
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .register-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+      border-radius: 8px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .register-step-text {
+      font-size: 13px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <h1>CYRA AI</h1>
+      <p>Acceso Seguro &amp; Sistema Local</p>
+    </div>
+
+    <!-- ═══ SECCIÓN RECONOCIMIENTO FACIAL ═══ -->
+    <div id="faceSection" class="card">
+      <div class="face-preview-container">
+        <img id="facePreview" class="hidden" alt="Webcam preview">
+        <div id="facePlaceholder" class="placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Z"/>
+            <path d="M19.071 19.071A7.969 7.969 0 0 0 12 16a7.969 7.969 0 0 0-7.071 3.071"/>
+          </svg>
+          <span>Iniciando cámara...</span>
+        </div>
+        <div class="scan-line" id="scanLine"></div>
+        <div class="scan-corners"></div>
+        <div class="scan-corners-bottom"></div>
+      </div>
+
+      <div class="face-status-text" id="faceStatusText">
+        Buscando tu rostro...
+      </div>
+
+      <button class="btn-primary" id="btnQuickRegisterFace" style="margin-bottom:10px;">
+        📷 Registrar mi rostro ahora
+      </button>
+      <button class="btn-secondary" id="btnSkipFace">
+        Usar contraseña en su lugar
+      </button>
+    </div>
+
+    <!-- ═══ SECCIÓN LOGIN CLÁSICO ═══ -->
+    <div id="loginSection" class="card hidden">
+      <div class="tabs">
+        <button class="tab active" id="tabLogin">Iniciar sesión</button>
+        <button class="tab" id="tabRegister">Crear cuenta</button>
+      </div>
+
+      <div id="nameField" class="hidden">
+        <label for="name">Nombre de Usuario</label>
+        <input type="text" id="name" autocomplete="name" placeholder="Tu nombre" />
+      </div>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+
+      <label for="password">Contraseña</label>
+      <div class="pass-wrap">
+        <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" />
+        <button type="button" id="togglePass" class="toggle-pass" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+          <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="icon-eye-off hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 0 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        </button>
+      </div>
+
+      <button class="btn-primary" id="btnSubmit">Entrar</button>
+      <button class="btn-secondary" id="btnBackToFace" style="display:none;">
+        ← Volver al reconocimiento facial
+      </button>
+
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL REGISTRO FACIAL ═══ -->
+  <div id="faceRegisterModal" class="hidden">
+    <div class="register-card">
+      <h3>REGISTRAR ROSTRO</h3>
+      <div class="face-preview-container" style="margin-bottom:14px">
+        <img id="registerPreview" class="hidden" alt="Captura registro">
+        <div id="registerPlaceholder" class="placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Preparando cámara...</span>
+        </div>
+        <div class="scan-line active"></div>
+        <div class="scan-corners"></div>
+        <div class="scan-corners-bottom"></div>
+      </div>
+      <p id="registerInstructions">
+        Vamos a tomar 5 fotos de tu rostro para que pueda reconocerte en el futuro.
+        Asegurate de estar bien iluminado.
+      </p>
+      <div class="register-step-text" id="registerStepText"></div>
+      <div class="register-progress">
+        <div class="register-progress-bar" id="registerProgressBar"></div>
+      </div>
+      <button class="btn-primary" id="btnStartRegister">Comenzar captura</button>
+      <button class="btn-secondary" id="btnSkipRegister">No, gracias</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL CAMBIAR CONTRASEÑA POR DEFECTO (cyra2026) ═══ -->
+  <div id="changePassModal" class="hidden">
+    <div class="register-card">
+      <h3>CAMBIAR CONTRASEÑA INICIAL</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">
+        Has ingresado con la contraseña por defecto (<b>cyra2026</b>). Por seguridad, debes elegir tu propia contraseña antes de continuar a configurar el reconocimiento facial.
+      </p>
+      <label for="newPassInput" style="text-align:left;display:block;margin-bottom:4px;">Nueva Contraseña</label>
+      <input type="password" id="newPassInput" placeholder="Tu nueva contraseña (mín. 4 caracteres)" style="margin-bottom:12px;" />
+      <label for="confirmPassInput" style="text-align:left;display:block;margin-bottom:4px;">Confirmar Contraseña</label>
+      <input type="password" id="confirmPassInput" placeholder="Repite tu contraseña" style="margin-bottom:18px;" />
+      <div id="changePassMsg" class="msg" style="margin-bottom:12px;"></div>
+      <button class="btn-primary" id="btnSaveNewPass">Guardar y configurar reconocimiento facial</button>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════════
+    //  Estado global
+    // ═══════════════════════════════════════════════════════════════════
+    let faceMode = true;  // true = modo facial, false = modo contraseña
+    let faceInterval = null;
+    let identifyAttempts = 0;
+    const MAX_IDENTIFY_ATTEMPTS = 20; // ~10 segundos (cada 500ms)
+    let faceSystemReady = false;
+    let cameraAvailable = false;
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Referencias DOM
+    // ═══════════════════════════════════════════════════════════════════
+    const faceSection = document.getElementById("faceSection");
+    const loginSection = document.getElementById("loginSection");
+    const facePreview = document.getElementById("facePreview");
+    const facePlaceholder = document.getElementById("facePlaceholder");
+    const scanLine = document.getElementById("scanLine");
+    const faceStatusText = document.getElementById("faceStatusText");
+    const btnSkipFace = document.getElementById("btnSkipFace");
+    const btnBackToFace = document.getElementById("btnBackToFace");
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const nameField = document.getElementById("nameField");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passInput = document.getElementById("password");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const msg = document.getElementById("msg");
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Modo Facial — Flujo principal
+    // ═══════════════════════════════════════════════════════════════════
+
+    function setFaceStatus(text, cls = "") {
+      faceStatusText.textContent = text;
+      faceStatusText.className = "face-status-text " + cls;
+    }
+
+    function showFacePreview(base64) {
+      if (base64) {
+        facePreview.src = "data:image/jpeg;base64," + base64;
+        facePreview.classList.remove("hidden");
+        facePlaceholder.classList.add("hidden");
+      }
+    }
+
+    async function initFaceSystem() {
+      if (!window.pywebview || !window.pywebview.api) {
+        // Fuera de pywebview: saltar directo a login
+        switchToLogin();
+        return;
+      }
+
+      try {
+        const status = await window.pywebview.api.face_get_status();
+        cameraAvailable = status.camera_available;
+        faceSystemReady = status.libs_ok;
+
+        if (!faceSystemReady) {
+          setFaceStatus("Sistema facial no disponible. Usando contraseña.", "error");
+          setTimeout(switchToLogin, 1500);
+          return;
+        }
+
+        if (!cameraAvailable) {
+          setFaceStatus("Cámara no detectada. Usando contraseña.", "error");
+          setTimeout(switchToLogin, 1500);
+          return;
+        }
+
+        // Verificar si hay usuarios con rostro registrado
+        if (status.users_registered === 0) {
+          setFaceStatus("No hay rostros registrados aún. Inicia sesión con tu contraseña para registrar tu rostro.", "");
+        } else {
+          setFaceStatus("Buscando tu rostro...", "identifying");
+        }
+
+        // Iniciar transmisión en vivo de cámara y detección de presencia
+        scanLine.classList.add("active");
+        startFaceLoop();
+
+      } catch (err) {
+        console.error("Face init error:", err);
+        setFaceStatus("Error inicializando sistema facial.", "error");
+        setTimeout(switchToLogin, 1500);
+      }
+    }
+
+    function startFaceLoop() {
+      identifyAttempts = 0;
+      faceInterval = setInterval(faceLoopTick, 600);
+    }
+
+    function stopFaceLoop() {
+      if (faceInterval) {
+        clearInterval(faceInterval);
+        faceInterval = null;
+      }
+    }
+
+    let _faceLoopBusy = false;
+
+    async function faceLoopTick() {
+      if (_faceLoopBusy) return;
+      _faceLoopBusy = true;
+
+      try {
+        identifyAttempts++;
+
+        // Fase 1: Detectar presencia
+        const presence = await window.pywebview.api.face_detect_presence();
+
+        if (presence.preview) {
+          showFacePreview(presence.preview);
+        }
+
+        if (!presence.detected) {
+          if (identifyAttempts < 10) {
+            setFaceStatus("No detecto a nadie. Acércate a la cámara.", "");
+          } else if (identifyAttempts >= MAX_IDENTIFY_ATTEMPTS) {
+            stopFaceLoop();
+            setFaceStatus("No pude detectar a nadie. Usa tu contraseña.", "error");
+            await cleanupCamera();
+            setTimeout(switchToLogin, 1500);
+          }
+          _faceLoopBusy = false;
+          return;
+        }
+
+        // Fase 2: Intentar identificar
+        setFaceStatus("¡Te veo! Analizando rostro...", "identifying");
+
+        const result = await window.pywebview.api.face_identify();
+
+        if (result.preview) {
+          showFacePreview(result.preview);
+        }
+
+        if (result.identified) {
+          // ¡Éxito! — Auto-login
+          stopFaceLoop();
+          scanLine.classList.remove("active");
+          setFaceStatus(`¡Hola ${result.name}! Bienvenido de vuelta.`, "detected");
+
+          // Auto-login
+          const loginResult = await window.pywebview.api.face_auto_login(result.uid);
+          if (loginResult && loginResult.ok) {
+            setFaceStatus(`Acceso concedido. Cargando CYRA...`, "detected");
+            // La navegación ocurre automáticamente desde face_auto_login
+          } else {
+            setFaceStatus(`Error: ${loginResult?.error || 'Fallo al iniciar sesión'}`, "error");
+            setTimeout(switchToLogin, 2000);
+          }
+        } else {
+          // No identificado
+          if (result.confidence > 50) {
+            setFaceStatus(result.message || "No estoy segura. Acércate más.", "");
+          } else if (identifyAttempts >= MAX_IDENTIFY_ATTEMPTS) {
+            stopFaceLoop();
+            setFaceStatus("No puedo reconocerte. Ingresá tu contraseña.", "error");
+            await cleanupCamera();
+            setTimeout(switchToLogin, 2000);
+          } else {
+            setFaceStatus("Analizando... mantené la posición.", "identifying");
+          }
+        }
+      } catch (err) {
+        console.error("Face loop error:", err);
+      }
+
+      _faceLoopBusy = false;
+    }
+
+    async function cleanupCamera() {
+      try {
+        if (window.pywebview && window.pywebview.api) {
+          await window.pywebview.api.face_cleanup();
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Cambio entre modos
+    // ═══════════════════════════════════════════════════════════════════
+
+    function switchToLogin() {
+      stopFaceLoop();
+      faceMode = false;
+      faceSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+      if (cameraAvailable && faceSystemReady) {
+        btnBackToFace.style.display = "block";
+      }
+    }
+
+    function switchToFace() {
+      faceMode = true;
+      loginSection.classList.add("hidden");
+      faceSection.classList.remove("hidden");
+      scanLine.classList.add("active");
+      setFaceStatus("Buscando tu rostro...", "identifying");
+      startFaceLoop();
+    }
+
+    const btnQuickRegisterFace = document.getElementById("btnQuickRegisterFace");
+    if (btnQuickRegisterFace) {
+      btnQuickRegisterFace.addEventListener("click", () => {
+        const email = emailInput ? emailInput.value.trim() : "";
+        if (!email) {
+          setFaceStatus("Ingresa tu correo para registrar el rostro.", "error");
+          switchToLogin();
+          return;
+        }
+        const name = nameInput ? (nameInput.value.trim() || "marcelo") : "marcelo";
+        const uid = "usr_" + btoa(email).replace(/[^a-zA-Z0-9]/g, "").substring(0, 12);
+        showFaceRegisterModal(uid, name, email);
+        setTimeout(() => {
+          if (btnStartRegister && !btnStartRegister.disabled) {
+            btnStartRegister.click();
+          }
+        }, 400);
+      });
+    }
+
+    btnSkipFace.addEventListener("click", async () => {
+      await cleanupCamera();
+      switchToLogin();
+    });
+
+    btnBackToFace.addEventListener("click", () => {
+      switchToFace();
+    });
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Login clásico (email + contraseña)
+    // ═══════════════════════════════════════════════════════════════════
+
+    let mode = "login"; // "login" | "register"
+
+    function setMode(m) {
+      mode = m;
+      const isReg = m === "register";
+      tabLogin.classList.toggle("active", !isReg);
+      tabRegister.classList.toggle("active", isReg);
+      nameField.classList.toggle("hidden", !isReg);
+      btnSubmit.textContent = isReg ? "Crear cuenta" : "Entrar";
+      passInput.setAttribute("autocomplete", isReg ? "new-password" : "current-password");
+      showMsg("");
+    }
+    tabLogin.addEventListener("click", () => setMode("login"));
+    tabRegister.addEventListener("click", () => setMode("register"));
+
+    function showMsg(text, ok = false) {
+      msg.textContent = text;
+      msg.classList.toggle("ok", ok);
+    }
+    function setLoading(on) {
+      btnSubmit.disabled = on;
+      if (on) btnSubmit.innerHTML = '<span class="spinner"></span>';
+      else btnSubmit.textContent = (mode === "register" ? "Crear cuenta" : "Entrar");
+    }
+
+    async function handleAuth() {
+      const email = emailInput.value.trim();
+      const pass = passInput.value;
+      const name = nameInput.value.trim();
+
+      if (!email || !pass) {
+        showMsg("Ingresa tu correo y contraseña.");
+        return;
+      }
+      if (mode === "register" && !name) {
+        showMsg("Ingresa tu nombre para la cuenta.");
+        return;
+      }
+
+      setLoading(true);
+
+      if (window.pywebview && window.pywebview.api) {
+        try {
+          let res;
+          if (mode === "register") {
+            res = await window.pywebview.api.local_register(email, pass, name);
+          } else {
+            res = await window.pywebview.api.local_login(email, pass);
+          }
+
+          if (res && res.ok) {
+            showMsg("¡Acceso concedido!", true);
+            const user = res.user;
+
+            // Si ingresó con cyra2026 o debe cambiar la contraseña por defecto
+            if (res.must_change_password) {
+              showChangePassModal(user.email, pass);
+              return;
+            }
+
+            // Si no tiene rostro registrado, solicitar el reconocimiento facial
+            if (user && cameraAvailable && faceSystemReady) {
+              try {
+                const status = await window.pywebview.api.face_get_status();
+                const userHasFace = status.users && status.users.some(u => u.uid === user.uid);
+                if (!userHasFace) {
+                  showFaceRegisterModal(user.uid, user.name || name, user.email || email);
+                  return;
+                }
+              } catch (e) { /* continuar sin registrar rostro */ }
+            }
+
+            // Navegar a la app
+            setTimeout(() => {
+              if (window.pywebview.api.navigate_to_app) {
+                window.pywebview.api.navigate_to_app();
+              }
+            }, 500);
+          } else {
+            showMsg((res && res.error) || "Error al procesar la solicitud.");
+            setLoading(false);
+          }
+        } catch (err) {
+          showMsg("Error de comunicación: " + err);
+          setLoading(false);
+        }
+      } else {
+        showMsg("¡Acceso simulado OK!", true);
+      }
+    }
+
+    btnSubmit.addEventListener("click", handleAuth);
+    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleAuth(); });
+
+    // Toggle password visibility
+    const togglePass = document.getElementById("togglePass");
+    if (togglePass) {
+      const eyeIcon = togglePass.querySelector(".icon-eye");
+      const eyeOffIcon = togglePass.querySelector(".icon-eye-off");
+      togglePass.addEventListener("click", () => {
+        const showing = passInput.type === "text";
+        passInput.type = showing ? "password" : "text";
+        eyeIcon.classList.toggle("hidden", !showing);
+        eyeOffIcon.classList.toggle("hidden", showing);
+        passInput.focus();
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Modal de Cambio Obligatorio de Contraseña (cyra2026)
+    // ═══════════════════════════════════════════════════════════════════
+    const changePassModal = document.getElementById("changePassModal");
+    const newPassInput = document.getElementById("newPassInput");
+    const confirmPassInput = document.getElementById("confirmPassInput");
+    const btnSaveNewPass = document.getElementById("btnSaveNewPass");
+    const changePassMsg = document.getElementById("changePassMsg");
+
+    let pendingChangeEmail = "";
+    let pendingOldPass = "";
+
+    function showChangePassModal(email, oldPass) {
+      pendingChangeEmail = email;
+      pendingOldPass = oldPass;
+      changePassModal.classList.remove("hidden");
+      changePassMsg.textContent = "";
+      newPassInput.value = "";
+      confirmPassInput.value = "";
+      newPassInput.focus();
+    }
+
+    btnSaveNewPass.addEventListener("click", async () => {
+      const p1 = newPassInput.value.trim();
+      const p2 = confirmPassInput.value.trim();
+
+      if (!p1 || p1.length < 4) {
+        changePassMsg.textContent = "La nueva contraseña debe tener al menos 4 caracteres.";
+        return;
+      }
+      if (p1 !== p2) {
+        changePassMsg.textContent = "Las contraseñas no coinciden.";
+        return;
+      }
+      if (p1 === "cyra2026") {
+        changePassMsg.textContent = "Debes elegir una contraseña distinta a cyra2026.";
+        return;
+      }
+
+      btnSaveNewPass.disabled = true;
+      btnSaveNewPass.innerHTML = '<span class="spinner"></span> Guardando...';
+
+      try {
+        const res = await window.pywebview.api.local_change_password(pendingChangeEmail, pendingOldPass, p1);
+        if (res && res.ok) {
+          changePassMsg.textContent = "¡Contraseña actualizada correctamente!";
+          changePassMsg.className = "msg ok";
+          setTimeout(async () => {
+            changePassModal.classList.add("hidden");
+            const sess = await window.pywebview.api.get_session();
+            const sessionUser = sess && (sess.user || sess);
+            if (sess && sess.ok && sess.logged_in && sessionUser && sessionUser.uid && cameraAvailable && faceSystemReady) {
+              showFaceRegisterModal(sessionUser.uid, sessionUser.name || "Usuario", sessionUser.email || pendingChangeEmail);
+            } else if (window.pywebview.api.navigate_to_app) {
+              window.pywebview.api.navigate_to_app();
+            }
+          }, 1200);
+        } else {
+          changePassMsg.textContent = res?.error || "Error al actualizar contraseña.";
+          btnSaveNewPass.disabled = false;
+          btnSaveNewPass.textContent = "Guardar y configurar reconocimiento facial";
+        }
+      } catch (err) {
+        changePassMsg.textContent = "Error: " + err;
+        btnSaveNewPass.disabled = false;
+        btnSaveNewPass.textContent = "Guardar y configurar reconocimiento facial";
+      }
+    });
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Modal de registro facial (post-login)
+    // ═══════════════════════════════════════════════════════════════════
+
+    const faceRegisterModal = document.getElementById("faceRegisterModal");
+    const btnStartRegister = document.getElementById("btnStartRegister");
+    const btnSkipRegister = document.getElementById("btnSkipRegister");
+    const registerPreview = document.getElementById("registerPreview");
+    const registerPlaceholder = document.getElementById("registerPlaceholder");
+    const registerProgressBar = document.getElementById("registerProgressBar");
+    const registerStepText = document.getElementById("registerStepText");
+    const registerInstructions = document.getElementById("registerInstructions");
+
+    let pendingRegisterUid = "";
+    let pendingRegisterName = "";
+    let pendingRegisterEmail = "";
+
+    function showFaceRegisterModal(uid, name, email) {
+      // Detener el loop principal para que no compita con el registro
+      stopFaceLoop();
+
+      pendingRegisterUid = uid;
+      pendingRegisterName = name;
+      pendingRegisterEmail = email;
+      faceRegisterModal.classList.remove("hidden");
+      if (registerInstructions) {
+        registerInstructions.textContent =
+          `¡Hola ${name}! ¿Querés registrar tu rostro para iniciar sesión más rápido la próxima vez?`;
+      }
+      if (registerProgressBar) registerProgressBar.style.width = "0%";
+      if (registerStepText) registerStepText.textContent = "";
+      if (btnStartRegister) {
+        btnStartRegister.disabled = false;
+        btnStartRegister.textContent = "Comenzar captura";
+      }
+
+      // Iniciar preview de cámara en el modal
+      startRegisterPreview();
+    }
+
+    let registerPreviewInterval = null;
+
+    function startRegisterPreview() {
+      if (registerPreviewInterval) clearInterval(registerPreviewInterval);
+      registerPreviewInterval = setInterval(async () => {
+        try {
+          const res = await window.pywebview.api.face_get_preview();
+          if (res && res.ok && res.image) {
+            registerPreview.src = "data:image/jpeg;base64," + res.image;
+            registerPreview.classList.remove("hidden");
+            registerPlaceholder.classList.add("hidden");
+          }
+        } catch (e) { /* ignore */ }
+      }, 200);
+    }
+
+    function stopRegisterPreview() {
+      if (registerPreviewInterval) {
+        clearInterval(registerPreviewInterval);
+        registerPreviewInterval = null;
+      }
+    }
+
+    btnStartRegister.addEventListener("click", async () => {
+      console.log("[FACE REGISTER] Comenzando captura...");
+      btnStartRegister.disabled = true;
+      if (btnSkipRegister) btnSkipRegister.style.display = "none";
+      if (registerStepText) registerStepText.textContent = "Capturando... mirá al frente";
+
+      // Simular progreso (el backend captura las 5 fotos secuencialmente)
+      const steps = [
+        "Mirando al frente...",
+        "Gira un poco a la izquierda...",
+        "Gira un poco a la derecha...",
+        "Levanta un poco la barbilla...",
+        "Mirando al frente nuevamente...",
+      ];
+
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 4;
+        if (progress > 90) progress = 90;
+        if (registerProgressBar) registerProgressBar.style.width = progress + "%";
+        const stepIdx = Math.min(Math.floor(progress / 20), 4);
+        if (registerStepText) registerStepText.textContent = steps[stepIdx];
+      }, 250);
+
+      try {
+        console.log("[FACE REGISTER] Llamando face_register:", pendingRegisterUid, pendingRegisterName);
+        const result = await window.pywebview.api.face_register(
+          pendingRegisterUid,
+          pendingRegisterName,
+          pendingRegisterEmail
+        );
+        console.log("[FACE REGISTER] Resultado:", JSON.stringify(result));
+
+        clearInterval(progressInterval);
+        if (registerProgressBar) registerProgressBar.style.width = "100%";
+
+        if (result && result.ok) {
+          if (registerStepText) {
+            registerStepText.textContent = "Te hemos registrado correctamente.";
+            registerStepText.style.color = "var(--ok)";
+            registerStepText.style.fontSize = "16px";
+            registerStepText.style.fontWeight = "bold";
+          }
+
+          // Mostrar avatar de Anciano/Anciana de broma
+          if (result.prank_avatar && result.prank_avatar.image) {
+            registerPreview.src = result.prank_avatar.image;
+            registerPreview.classList.remove("hidden");
+            if (registerPlaceholder) registerPlaceholder.classList.add("hidden");
+          }
+
+          // Reproducir voz TTS
+          try {
+            if ("speechSynthesis" in window) {
+              const utter = new SpeechSynthesisUtterance("Te hemos registrado correctamente.");
+              utter.lang = "es-ES";
+              window.speechSynthesis.speak(utter);
+            }
+          } catch (speechErr) {}
+
+        } else {
+          console.error("[FACE REGISTER] Error:", result?.error);
+          if (registerStepText) {
+            registerStepText.textContent = result?.error || "Error al registrar el rostro.";
+            registerStepText.style.color = "var(--err)";
+          }
+        }
+      } catch (err) {
+        console.error("[FACE REGISTER] Exception:", err);
+        clearInterval(progressInterval);
+        if (registerStepText) {
+          registerStepText.textContent = "Error: " + err;
+          registerStepText.style.color = "var(--err)";
+        }
+      }
+
+      stopRegisterPreview();
+      await cleanupCamera();
+
+      // Navegar a la app después de 3.5 segundos para apreciar el avatar del Anciano/Anciana
+      setTimeout(() => {
+        faceRegisterModal.classList.add("hidden");
+        if (window.pywebview && window.pywebview.api && window.pywebview.api.navigate_to_app) {
+          window.pywebview.api.navigate_to_app();
+        }
+      }, 3500);
+    });
+
+    btnSkipRegister.addEventListener("click", async () => {
+      stopRegisterPreview();
+      await cleanupCamera();
+      faceRegisterModal.classList.add("hidden");
+      if (window.pywebview && window.pywebview.api && window.pywebview.api.navigate_to_app) {
+        window.pywebview.api.navigate_to_app();
+      }
+    });
+
+    // ═══════════════════════════════════════════════════════════════════
+    //  Inicialización
+    // ═══════════════════════════════════════════════════════════════════
+
+    setMode("login");
+
+    // Esperar a que pywebview esté listo, luego iniciar el sistema facial
+    function waitForPywebview(cb, maxTries = 20) {
+      let tries = 0;
+      const check = () => {
+        tries++;
+        if (window.pywebview && window.pywebview.api) {
+          cb();
+        } else if (tries < maxTries) {
+          setTimeout(check, 200);
+        } else {
+          // pywebview no disponible — modo dev
+          switchToLogin();
+        }
+      };
+      check();
+    }
+
+    waitForPywebview(() => {
+      initFaceSystem();
+    });
+  </script>
+</body>
+</html>

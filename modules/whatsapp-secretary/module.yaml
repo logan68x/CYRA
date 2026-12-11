@@ -1,0 +1,79 @@
+id: whatsapp-secretary
+name: "Secretaria de WhatsApp"
+description: "Lee y responde WhatsApp como secretaria, solo en contactos y grupos autorizados."
+version: 1.1.0
+feature: whatsapp
+enabled: true
+tools:
+  - name: whatsapp_secretary
+    description: >
+      Lee y responde WhatsApp respetando la política de autorización. Usar cuando el
+      usuario pida "chequeá WhatsApp", "leeme los mensajes", "leeme el grupo <nombre>",
+      "resumí el grupo <nombre>" (guarda el resumen en memoria), "mostrame el resumen de
+      <grupo>", "olvidá el grupo <nombre>" (borra el resumen), "a quién le respondiste"
+      (muestra el registro de respuestas por día), "qué días tuvimos conversaciones"
+      (lista los días con actividad, últimos 30 días), "recordá lo que hablamos <día>"
+      (memoria de días pasados: chat + Telegram + WhatsApp), "listá los grupos", "listá los
+      contactos" (importa la libreta), "escribile a <grupo o contacto>: <mensaje>" (escribe
+      aunque no haya mensajes nuevos), "generá la respuesta para <grupo>" (genera un
+      borrador y PIDE CONFIRMACIÓN antes de enviar; al decir "sí" confirmá con confirm:true,
+      al decir "no" usá cancel_reply), "respondé a X", "autorizá a este contacto/grupo",
+      "agregá una respuesta programada", "programá un mensaje", "activá/desactivá la
+      respuesta automática", o quiera ver el estado de la secretaria.
+    handler: handler.whatsapp_secretary
+    parameters:
+      type: OBJECT
+      properties:
+        action:
+          type: STRING
+          description: "status | start | set_auto | list_groups | list_contacts | write | authorize_group(s) | check | read_group | summarize_group | get_summary | forget_group | response_log | list_days | memory_day | generate_reply | cancel_reply | reply | authorize_contact | revoke | list_canned | add_canned | remove_canned | list_schedule | schedule_message | remove_schedule | config"
+        enable:
+          type: BOOLEAN
+          description: "Para set_auto: true activa la respuesta automática, false la desactiva"
+        confirm:
+          type: BOOLEAN
+          description: "Para generate_reply: true envía el borrador guardado (tras la confirmación del usuario)"
+        day:
+          type: STRING
+          description: "Fecha YYYY-MM-DD para memory_day; vacío = el día anterior"
+        days:
+          type: STRING
+          description: "Cantidad de días a mostrar en response_log (default 7)"
+        receiver:
+          type: STRING
+          description: "Destinatario (número, nombre, grupo o chatId) para reply / authorize_contact / revoke"
+        message:
+          type: STRING
+          description: "Texto a enviar en reply, o el texto del mensaje programado"
+        text:
+          type: STRING
+          description: "Texto del mensaje programado (schedule_message) o de la respuesta programada (add_canned)"
+        group:
+          type: STRING
+          description: "Nombre del grupo para authorize_group / schedule_message"
+        groups:
+          type: STRING
+          description: "Lista de nombres de grupos separados por coma para authorize_groups"
+        match:
+          type: STRING
+          description: "Palabra clave para add_canned (respuesta programada)"
+        response:
+          type: STRING
+          description: "Texto de la respuesta programada (add_canned)"
+        time:
+          type: STRING
+          description: "Horario HH:MM para schedule_message"
+        days:
+          type: STRING
+          description: "Días (0=domingo..6=sábado) separados por coma para schedule_message; vacío = todos"
+        index:
+          type: NUMBER
+          description: "Índice a eliminar en remove_schedule / remove_canned"
+        limit:
+          type: NUMBER
+          description: "Cantidad máxima de mensajes a leer en check"
+      required: []
+  # v2 — adoptada con @cyra_tool (Camino 1).
+  - name: whatsapp_secretary_v2
+    handler: handler.whatsapp_secretary_v2
+    declare: false

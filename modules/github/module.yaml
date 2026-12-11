@@ -1,0 +1,14 @@
+id: github
+name: "GitHub"
+description: "Control de repositorios Git/GitHub."
+version: 1.1.0
+feature: github
+enabled: true
+tools:
+  - name: git_control
+    handler: handler.git_control
+    declare: false
+  # v2 — adoptada con @cyra_tool (Sprint 3).
+  - name: git_control_v2
+    handler: handler.git_control_v2
+    declare: false

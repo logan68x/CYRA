@@ -1,0 +1,14 @@
+{
+  "module_id": "cyra-retrato-vivo",
+  "name": "CYRA Retrato Vivo",
+  "version": "1.0.0-beta.1",
+  "price": 10,
+  "currency": "USD",
+  "billing": "one_time",
+  "checkout_urls": {"AR": "", "INTL": ""},
+  "published": false,
+  "included_in_base_plans": false,
+  "activation": "CYRAM1 signed license bound to account",
+  "delivery": "optional module update",
+  "requires": "CYRA desktop with portrait-module integration"
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYRA — Preparación del equipo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090711;--panel:#141020;--line:#302747;--text:#f4f1fb;--muted:#aaa2ba;--accent:#a78bfa;--ok:#56d98b;--warn:#f5c96a}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 20% 0,#21133b,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,sans-serif}
+    main{width:min(980px,calc(100% - 32px));margin:28px auto 80px}.head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px}.head h1{margin:4px 0 8px;font-size:30px}.head p{margin:0;color:var(--muted);line-height:1.5;max-width:680px}.badge{border:1px solid #4b3b6c;border-radius:999px;padding:9px 13px;color:var(--accent);white-space:nowrap}
+    .notice{padding:14px 16px;border:1px solid #3d3156;border-radius:14px;background:#151020;margin-bottom:18px;color:#d8d0e5}.notice b{color:var(--ok)}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.toolbar h2{font-size:16px;margin:0}.toolbar button,.footer button{border:1px solid var(--line);border-radius:10px;background:#211a30;color:var(--text);padding:10px 14px;cursor:pointer}.toolbar button:hover,.footer button:hover{border-color:var(--accent)}
+    #components{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.item{border:1px solid var(--line);background:rgba(20,16,32,.9);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:9px}.item header{display:flex;justify-content:space-between;gap:12px}.item h3{font-size:15px;margin:0}.status{font-size:11px;font-weight:700;border-radius:999px;padding:5px 8px;height:max-content}.ready{color:var(--ok);background:rgba(86,217,139,.12)}.required{color:#ff8da1;background:rgba(255,90,120,.12)}.optional{color:var(--warn);background:rgba(245,201,106,.1)}.item p,.item small{margin:0;color:var(--muted);line-height:1.45}.item ul{margin:0;padding-left:18px;color:#d5cede;font-size:12px}.item a{color:var(--accent);font-size:12px;text-decoration:none}.item a:hover{text-decoration:underline}
+    .footer{position:fixed;bottom:0;left:0;right:0;background:rgba(9,7,17,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:13px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px}.footer span{margin-right:auto;color:var(--muted);font-size:12px}.footer .primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border:0;font-weight:700;padding:11px 18px}.loading{color:var(--muted);padding:30px;text-align:center}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="head"><div><small>ASISTENTE LOCAL DE INSTALACIÓN</small><h1>Preparar esta computadora para CYRA</h1><p>CYRA revisa los componentes instalados y explica qué función habilita cada uno. Nada se descarga, compra o instala sin tu selección.</p></div><span class="badge">Costo automático: deshabilitado</span></section>
+    <div class="notice"><b>Python ya está incluido en CYRA.</b> No debes instalarlo por separado. Ollama, ComfyUI y sus modelos usan entornos propios y aislados.</div>
+    <section class="toolbar"><h2>Programas, modelos y componentes</h2><button id="scan" type="button">Volver a comprobar</button></section>
+    <div id="components"><div class="loading">Revisando el equipo…</div></div>
+  </main>
+  <footer class="footer"><span id="summary">Preparando inventario…</span><button id="later" type="button">Configurar después</button><button id="continue" class="primary" type="button">Continuar con CYRA</button></footer>
+  <script>
+    const list = document.getElementById('components');
+    const summary = document.getElementById('summary');
+    const labels = {ready:'INSTALADO',required:'NECESARIO',optional:'OPCIONAL'};
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function safeUrl(url) {
+      try {
+        const u = new URL(String(url || ''));
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+    function render(data){
+      if(!data || !data.ok){list.innerHTML='<div class="loading">No se pudo completar la revisión.</div>';return;}
+      list.innerHTML=data.components.map(item=>{
+        const features=(item.enables||[]).map(value=>`<li>${esc(value)}</li>`).join('');
+        const href=safeUrl(item.install_url);
+        const link=href ? `<a href="${esc(href)}" target="_blank" rel="noreferrer">Ver fuente oficial ↗</a>` : '';
+        const detail=item.detection && item.detection.count ? `<small>Detectados: ${esc(item.detection.count)}</small>` : '';
+        return `<article class="item"><header><h3>${esc(item.name)}</h3><span class="status ${esc(item.status)}">${esc(labels[item.status]||item.status)}</span></header><p>${esc(item.description||'')}</p><small>${esc(item.size_note||'')}</small>${detail}<ul>${features}</ul>${link}</article>`;
+      }).join('');
+      summary.textContent=data.can_continue ? 'El núcleo obligatorio está listo.' : `Faltan ${data.required_missing.length} componentes obligatorios.`;
+      document.getElementById('continue').disabled=!data.can_continue;
+    }
+    async function scan(){
+      list.innerHTML='<div class="loading">Revisando el equipo…</div>';
+      if(window.pywebview && window.pywebview.api && window.pywebview.api.installer_requirements_scan){render(await window.pywebview.api.installer_requirements_scan());}
+      else render({ok:false});
+    }
+    document.getElementById('scan').addEventListener('click',scan);
+    document.getElementById('later').addEventListener('click',()=>window.close());
+    document.getElementById('continue').addEventListener('click',async()=>{if(window.pywebview?.api?.navigate_to_app) await window.pywebview.api.navigate_to_app(); else window.close();});
+    window.addEventListener('pywebviewready',scan); if(window.pywebview) scan();
+  </script>
+</body>
+</html>
